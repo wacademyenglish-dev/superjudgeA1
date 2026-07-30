@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WOLF LABS | The Judge — Superlatives A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Figtree:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== WOLF ENGINE · PRESET: warm-bistro ===== */
+:root{
+  --bg:#141b12; --surface:rgba(240,255,236,.045);
+  --accent:#e8b93f; --accent2:#d9722e; --ok:#6fce7a; --no:#e05252;
+  --text:#f9f7ec; --dim:#c3c6ac; --line:rgba(232,185,63,.2);
+  --disp:'Fraunces',Georgia,serif; --body:'Figtree',system-ui,sans-serif; --mono:'Space Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.xp .ic{width:15px;height:15px;fill:currentColor;stroke:none}
+body{background:var(--bg);color:var(--text);font-family:var(--body);height:100vh;width:100vw;
+  overflow:hidden;position:fixed;display:flex;flex-direction:column}
+button{font-family:var(--body)}
+
+/* ambience */
+.shot{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background-size:cover;background-position:center;
+  transition:opacity 1.1s var(--ease),transform 1.4s var(--ease),filter .9s var(--ease);
+  transform:scale(1.06);will-change:transform,opacity}
+.shot.on{opacity:1}
+.shot::after{content:'';position:absolute;inset:0;transition:background 1.1s var(--ease)}
+.shot.feature{filter:none}
+.shot.feature::after{background:radial-gradient(ellipse at 50% 45%,rgba(20,27,18,.42) 0%,rgba(20,27,18,.9) 80%)}
+.shot.ambient{filter:blur(7px) saturate(.85)}
+.shot.ambient::after{background:radial-gradient(ellipse at 50% 45%,rgba(20,27,18,.76) 0%,rgba(20,27,18,.96) 78%)}
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:absolute;border-radius:50%;filter:blur(150px);opacity:.34}
+.g1{width:60vw;height:60vw;background:#6d7a2c;top:-25%;left:-15%}
+.g2{width:45vw;height:45vw;background:#8a5a1c;bottom:-20%;right:-10%}
+.grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,rgba(9,14,8,.9) 100%)}
+
+/* chrome */
+.top,.bot{position:fixed;left:2%;width:96%;height:62px;z-index:90;display:flex;
+  align-items:center;justify-content:space-between;border-radius:18px;
+  background:rgba(20,27,18,.74);backdrop-filter:blur(22px);border:1px solid var(--line)}
+.top{top:16px;padding:0 22px}.bot{bottom:16px;padding:0 18px}
+.brand{font-family:var(--disp);font-weight:900;letter-spacing:1px;font-size:1.05rem;display:flex;align-items:center;gap:9px}
+.brand em{font-style:normal;background:var(--accent);color:#1c2415;font-family:var(--body);
+  font-weight:800;font-size:.62rem;padding:3px 8px;border-radius:5px;letter-spacing:1.5px}
+.chapter{font-family:var(--mono);font-size:.66rem;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.tools{display:flex;gap:8px;align-items:center}
+.tool{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.3);
+  color:var(--dim);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center}
+.tool:hover{color:var(--text);background:rgba(232,185,63,.15)}
+.tool.on{background:var(--accent);color:#1c2415;border-color:var(--accent)}
+.xp{font-family:var(--mono);font-size:.82rem;color:var(--accent);display:flex;align-items:center;gap:7px;
+  padding:7px 13px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.3)}
+.streak{color:var(--accent2);font-weight:600;opacity:0;transition:.3s}
+.streak.show{opacity:1}
+.nav{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);
+  color:var(--text);cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:var(--accent);color:#1c2415}
+.nav.ghost{opacity:.4}
+.track{flex:1;margin:0 18px;height:5px;background:rgba(255,255,255,.09);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--accent2),var(--accent));
+  transition:width .5s var(--ease);box-shadow:0 0 14px rgba(232,185,63,.6)}
+.count{font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:1px;min-width:108px;text-align:center}
+
+/* stage */
+.stage{flex:1;position:relative;z-index:10;padding:96px 4% 92px;display:flex;
+  align-items:center;justify-content:center;overflow-y:auto}
+.scene{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  animation:in .6s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.scene>*{animation:rise .65s var(--ease) both}
+.scene>*:nth-child(1){animation-delay:.04s}.scene>*:nth-child(2){animation-delay:.12s}
+.scene>*:nth-child(3){animation-delay:.2s}.scene>*:nth-child(4){animation-delay:.28s}
+.scene>*:nth-child(5){animation-delay:.36s}.scene>*:nth-child(6){animation-delay:.44s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.kick{font-family:var(--mono);font-size:.68rem;letter-spacing:1.7px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:14px;display:inline-block;padding:5px 13px;
+  border:1px solid var(--line);border-radius:20px}
+h1{font-family:var(--disp);font-size:clamp(2.05rem,5vw,3.8rem);line-height:1.08;font-weight:900;
+  letter-spacing:-.012em;font-variation-settings:'opsz' 144,'SOFT' 20,'WONK' 0;margin-bottom:16px}
+h2{font-family:var(--disp);font-size:clamp(1.62rem,3.3vw,2.3rem);font-weight:700;
+  letter-spacing:-.004em;line-height:1.18;
+  font-variation-settings:'opsz' 90,'SOFT' 20,'WONK' 0;margin-bottom:14px}
+.lead{font-size:1.2rem;font-weight:400;color:#cdd0b8;max-width:660px;line-height:1.65;margin:0 auto 24px}
+.story{font-family:var(--disp);font-size:clamp(1.26rem,2.35vw,1.76rem);line-height:1.62;font-weight:600;
+  letter-spacing:-.002em;font-variation-settings:'opsz' 72,'SOFT' 30,'WONK' 0;
+  max-width:700px;margin:0 auto 20px;color:var(--text)}
+/* ===== CARTÃO — o componente base de tudo ===== */
+.card{position:relative;width:100%;border-radius:26px;padding:36px 42px;
+  background:linear-gradient(158deg,rgba(255,247,237,.078) 0%,rgba(255,247,237,.026) 62%,rgba(255,247,237,.045) 100%);
+  border:1px solid rgba(232,185,63,.2);
+  backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.085)}
+/* fio de luz correndo pela borda de cima */
+.card::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(232,185,63,.65),transparent)}
+.card.plain{background:none;border:none;box-shadow:none;backdrop-filter:none;padding:0}
+.card.plain::before{display:none}
+.card.tight{padding:28px 30px}
+.card.mid{max-width:720px}
+.card.narrow{max-width:620px}
+
+/* cabeçalho de cena */
+.ch2{display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:22px}
+.ch2 .eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:1.4px;color:var(--accent);
+  text-transform:uppercase;opacity:.9}
+.ch2 h2{margin:0}
+.ch2 .rule{width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin-top:4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px 36px;
+  width:100%;backdrop-filter:blur(8px);box-shadow:0 22px 60px rgba(0,0,0,.45);text-align:left}
+
+/* tradução — só aparece quando o professor liga */
+/* tradução: fonte de leitura, não monoespaçada — o professor precisa ler rápido */
+.pt{display:none;font-family:var(--body);font-size:.96rem;font-weight:400;line-height:1.5;
+  color:#f3e6b4;background:rgba(232,185,63,.13);border-left:2px solid var(--accent);
+  padding:5px 12px;border-radius:0 8px 8px 0;margin-left:8px;vertical-align:middle}
+body.tr .pt{display:inline-block}
+.ptb{display:none;font-family:var(--body);font-size:1.02rem;font-weight:400;line-height:1.62;
+  color:#f3e6b4;background:rgba(232,185,63,.11);border-left:2px solid var(--accent);
+  padding:9px 15px;border-radius:0 9px 9px 0;margin:12px auto 0;max-width:620px;text-align:left}
+body.tr .ptb{display:block}
+/* dentro da narrativa a tradução vira bloco próprio, nunca itálico */
+.story .ptb{font-style:normal;font-size:1.05rem;text-align:center;max-width:100%}
+.gloss .pt{font-size:.98rem;margin-left:0;margin-top:6px;display:none}
+body.tr .gloss .pt{display:block}
+
+/* glossário clicável */
+.g{color:var(--accent);border-bottom:1px dashed rgba(232,185,63,.55);cursor:help;font-weight:600;
+  transition:.2s;padding:0 1px}
+.g:hover{background:rgba(232,185,63,.16);border-bottom-style:solid}
+.gloss{position:fixed;z-index:150;max-width:360px;background:rgba(18,24,16,.98);backdrop-filter:blur(18px);
+  border:1px solid var(--accent);border-radius:16px;padding:18px 20px;text-align:left;
+  box-shadow:0 20px 50px rgba(0,0,0,.7);opacity:0;transform:translateY(8px) scale(.97);
+  pointer-events:none;transition:.25s var(--ease)}
+.gloss.on{opacity:1;transform:none;pointer-events:auto}
+.gloss h5{font-family:var(--disp);font-size:1.4rem;color:var(--accent);margin-bottom:2px}
+.gloss .cls{font-family:var(--mono);font-size:.64rem;color:var(--dim);letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:10px}
+.gloss p{font-size:1.02rem;line-height:1.62;font-weight:400;color:var(--text);margin-bottom:8px}
+.gloss .ex{font-size:.95rem;color:var(--dim);font-style:italic;border-left:2px solid var(--line);
+  padding-left:10px;margin-bottom:8px}
+.gloss .gx{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--dim);
+  font-size:1.1rem;cursor:pointer;line-height:1}
+.gloss .gx:hover{color:var(--text)}
+
+.btn{background:var(--accent);color:#1c2415;border:none;padding:14px 30px;border-radius:13px;
+  font-weight:700;font-size:1rem;cursor:pointer;transition:.28s var(--ease);letter-spacing:.3px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(232,185,63,.4)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%;margin-top:6px}
+.opt{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.062),rgba(255,255,255,.022));
+  border:1px solid rgba(232,185,63,.16);border-radius:17px;padding:21px 18px;
+  cursor:pointer;transition:.3s var(--ease);font-size:1.14rem;font-weight:600;line-height:1.4;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+/* brilho que varre o cartão no hover */
+.opt::after{content:'';position:absolute;inset:0;opacity:0;transition:.35s;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(232,185,63,.16) 50%,transparent 70%)}
+.opt:hover::after{opacity:1}
+.opt:hover{transform:translateY(-4px);border-color:var(--accent);
+  box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+.opt .ltr{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;
+  border-radius:7px;background:rgba(232,185,63,.16);color:var(--accent);font-family:var(--mono);
+  font-size:.66rem;font-weight:600;margin-right:9px;vertical-align:2px;transition:.28s}
+.opt:hover .ltr{background:var(--accent);color:#1c2415}
+.opt.right{border-color:var(--ok);background:rgba(111,206,122,.15);animation:pop .4s var(--ease)}
+.opt.right .ltr{background:var(--ok);color:#0a1a0d}
+.opt.wrong{border-color:var(--no);background:rgba(224,82,82,.13);animation:shake .42s}
+.opt.wrong .ltr{background:var(--no);color:#fff}
+.opt.dead{opacity:.3;pointer-events:none}
+.opt.row{text-align:left;font-size:1.1rem;padding:19px 22px}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+/* a sala */
+.room{width:100%;aspect-ratio:16/8.93;max-height:min(50vh,420px);position:relative;margin:16px auto 6px;
+  border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0f150d center/cover no-repeat;
+  box-shadow:inset 0 0 90px rgba(0,0,0,.6),0 24px 60px rgba(0,0,0,.5)}
+.room::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(15,21,13,.35) 0%,transparent 22%,transparent 70%,rgba(15,21,13,.4) 100%)}
+.hs{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:4;border-radius:50%;transition:.32s var(--ease)}
+.hs::before{content:'';position:absolute;inset:-4%;border-radius:50%;border:2px solid transparent;transition:.32s var(--ease)}
+.hs:hover::before{border-color:var(--accent);box-shadow:0 0 34px rgba(232,185,63,.45),inset 0 0 44px rgba(232,185,63,.18)}
+.hs:hover{transform:translate(-50%,-50%) scale(1.04)}
+.hs.sel::before{border-color:#fff;box-shadow:0 0 40px rgba(255,255,255,.5);animation:hsp 1.15s infinite alternate}
+@keyframes hsp{from{opacity:.65}to{opacity:1}}
+.hs .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;
+  font-size:.82rem;font-weight:600;color:var(--dim);background:rgba(9,14,8,.78);padding:4px 12px;
+  border-radius:11px;border:1px solid rgba(232,185,63,.2);transition:.28s;pointer-events:none}
+/* objeto grande e baixo: o rótulo iria para fora da sala, então vai para o centro dele */
+.hs.lo .tag{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.hs:hover .tag,.hs.sel .tag{color:#fff;background:rgba(232,185,63,.88);border-color:var(--accent)}
+.hs.solved{pointer-events:none}
+.hs.solved::before{border-color:var(--ok);box-shadow:none;background:rgba(8,20,14,.6)}
+.hs.solved .tag{color:#12301c;background:var(--ok);border-color:var(--ok)}
+.hs .chk{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;
+  background:var(--ok);color:#0a1a0d;display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.4);transition:.4s var(--ease)}
+.hs.solved .chk{opacity:1;transform:scale(1)}
+.tagline{position:absolute;bottom:8px;left:0;width:100%;font-family:var(--mono);font-size:.64rem;
+  color:var(--dim);letter-spacing:2px;text-transform:uppercase;z-index:2}
+
+/* fala */
+.speak{background:linear-gradient(135deg,rgba(217,114,46,.16),rgba(232,185,63,.07));
+  border:1px solid var(--accent);border-radius:20px;padding:24px 28px;width:100%;margin-top:18px;text-align:left}
+.speak h3{font-family:var(--body);font-weight:700;font-size:1.34rem;line-height:1.4;
+  letter-spacing:-.006em;margin-bottom:8px;display:flex;align-items:flex-start;gap:11px}
+.speak h3 .ic{margin-top:4px}
+.starters{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.st{background:rgba(0,0,0,.32);border:1px dashed var(--accent);padding:11px 19px;border-radius:22px;
+  font-size:1.06rem;font-weight:500;cursor:pointer;transition:.25s;font-family:var(--body);color:var(--accent)}
+.st:hover,.st.on{background:var(--accent);color:#1c2415;border-style:solid}
+/* escolhas visuais dentro do exercício de fala */
+/* ===== WOLF LABS ORIGINALS ===== */
+.originals{display:inline-flex;flex-direction:column;align-items:center;gap:7px;
+  margin:0 auto 26px;position:relative;padding:0 6px}
+.originals .wl{display:flex;align-items:center;justify-content:center}
+.originals .wl span{font-family:var(--disp);font-weight:900;font-size:clamp(1.35rem,3.2vw,2.1rem);
+  font-variation-settings:'opsz' 120,'SOFT' 20,'WONK' 0;
+  letter-spacing:.24em;line-height:1;text-indent:.24em;
+  background:linear-gradient(178deg,#fdf6d8 0%,#e8b93f 46%,#a8801c 74%,#f0d284 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(232,185,63,.35))}
+.originals .org{display:flex;align-items:center;gap:11px;width:100%}
+.originals .org i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(232,185,63,.75))}
+.originals .org i:last-child{background:linear-gradient(90deg,rgba(232,185,63,.75),transparent)}
+.originals .org b{font-family:var(--mono);font-weight:600;font-size:clamp(.56rem,1.15vw,.7rem);
+  letter-spacing:.34em;text-indent:.34em;color:var(--accent);text-transform:uppercase;white-space:nowrap;opacity:.92}
+/* brilho que atravessa a marca uma vez */
+.originals::after{content:'';position:absolute;top:-14%;left:-12%;width:34%;height:128%;
+  pointer-events:none;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:sheen 3.4s cubic-bezier(.5,0,.5,1) .7s 1 forwards;opacity:0}
+@keyframes sheen{0%{left:-18%;opacity:0}12%{opacity:.85}55%{left:104%;opacity:0}100%{left:104%;opacity:0}}
+
+/* ===== O PÓDIO — superlativo é o degrau mais alto ===== */
+.podwrap{width:100%;max-width:620px;margin:8px auto 0}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;margin-bottom:22px}
+.pod{position:relative;border-radius:16px 16px 6px 6px;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;padding:12px 8px 10px;transition:.34s var(--ease);
+  border:1px dashed rgba(232,185,63,.34);background:rgba(0,0,0,.26);cursor:pointer}
+.pod[data-r="1"]{height:172px;order:2}
+.pod[data-r="2"]{height:132px;order:1}
+.pod[data-r="3"]{height:104px;order:3}
+.pod .rank{position:absolute;top:9px;font-family:var(--disp);font-size:1.5rem;font-weight:900;
+  color:rgba(232,185,63,.42);transition:.3s}
+.pod[data-r="1"] .rank{font-size:1.9rem}
+.pod .slot{font-family:var(--body);font-size:.98rem;font-weight:600;color:transparent;text-align:center;line-height:1.3}
+.pod:hover{border-color:var(--accent);background:rgba(232,185,63,.09)}
+.pod.aim{border-style:solid;border-color:var(--accent);box-shadow:0 0 26px rgba(232,185,63,.28)}
+.pod.ok{border-style:solid;background:linear-gradient(180deg,rgba(232,185,63,.2),rgba(0,0,0,.3));
+  cursor:default;animation:pop .4s var(--ease)}
+.pod.ok .slot{color:var(--text)}
+.pod.ok .rank{color:var(--accent)}
+.pod.bad{animation:shake .42s;border-color:var(--no)}
+/* o degrau de ouro ganha coroa quando a fila fecha */
+.pod[data-r="1"].crown::after{content:'';position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+  width:26px;height:20px;background:var(--accent);clip-path:polygon(0 100%,14% 34%,32% 62%,50% 8%,68% 62%,86% 34%,100% 100%);
+  animation:crownIn .5s var(--ease) both;filter:drop-shadow(0 3px 8px rgba(232,185,63,.6))}
+@keyframes crownIn{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.6)}to{opacity:1}}
+/* as fichas dos concorrentes */
+.runners{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}
+.runner{position:relative;overflow:hidden;border-radius:15px;cursor:pointer;transition:.3s var(--ease);
+  border:1px solid rgba(232,185,63,.18);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:13px 11px;text-align:center}
+.runner .im{width:100%;aspect-ratio:4/3;border-radius:11px;margin-bottom:10px;
+  background:#161d13 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.runner .im svg{width:34px;height:34px;color:rgba(232,185,63,.5);stroke-width:1.4}
+.runner .nm{font-size:1rem;font-weight:600}
+.runner .val{font-family:var(--mono);font-size:.76rem;color:var(--accent);margin-top:5px}
+.runner:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.runner.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 32px rgba(0,0,0,.45)}
+.runner.used{opacity:.2;pointer-events:none}
+
+/* ===== A ESCALA — comparar por tamanho ===== */
+.scale{width:100%;max-width:600px;margin:6px auto 0}
+.srow{display:grid;grid-template-columns:104px 1fr auto;gap:13px;align-items:center;
+  padding:13px 16px;border-radius:15px;margin-bottom:11px;cursor:pointer;transition:.3s var(--ease);
+  border:1px solid rgba(232,185,63,.15);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
+.srow:hover{border-color:var(--accent);transform:translateX(4px)}
+.srow .nm{font-size:1.04rem;font-weight:600}
+.strack{height:16px;border-radius:9px;background:rgba(0,0,0,.4);overflow:hidden;position:relative}
+.sfill{height:100%;width:0;border-radius:9px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));
+  transition:width 1.1s var(--ease);box-shadow:0 0 14px rgba(232,185,63,.4)}
+.srow .num{font-family:var(--mono);font-size:.84rem;color:var(--dim);min-width:56px;text-align:right}
+.srow.ok{border-color:var(--ok);background:rgba(111,206,122,.14);animation:pop .4s var(--ease)}
+.srow.ok .num{color:var(--ok)}
+.srow.bad{animation:shake .42s;border-color:var(--no)}
+.srow.dead{opacity:.34;pointer-events:none}
+
+/* ===== VÍDEO ===== */
+.vid{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 24px 56px rgba(0,0,0,.5);background:#0f150d;margin:6px 0 4px}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+
+/* ===== O PALPITE — chuta o número, depois a verdade aparece ===== */
+.pred{width:100%;max-width:560px;margin:6px auto 0;text-align:center}
+.pnum{font-family:var(--disp);font-size:clamp(2.8rem,8vw,4.6rem);font-weight:900;line-height:1;
+  color:var(--accent);letter-spacing:-.02em;font-variation-settings:'opsz' 144,'SOFT' 20,'WONK' 0}
+.pnum small{font-family:var(--body);font-size:.3em;font-weight:600;color:var(--dim);margin-left:6px}
+.prange{width:100%;margin:22px 0 6px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.prange::-webkit-slider-runnable-track{height:9px;border-radius:6px;
+  background:linear-gradient(90deg,rgba(232,185,63,.35),rgba(232,185,63,.12))}
+.prange::-moz-range-track{height:9px;border-radius:6px;background:rgba(232,185,63,.22)}
+.prange::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+  margin-top:-11px;background:radial-gradient(circle at 38% 32%,#f5d98a,var(--accent));
+  border:2px solid rgba(20,27,18,.7);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.prange::-moz-range-thumb{width:30px;height:30px;border-radius:50%;border:2px solid rgba(20,27,18,.7);
+  background:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.prange:disabled{opacity:.45;cursor:default}
+.pends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.64rem;
+  letter-spacing:1.4px;color:var(--dim)}
+/* a régua da verdade */
+.ptruth{margin-top:26px;opacity:0;transform:translateY(14px);transition:.6s var(--ease)}
+.ptruth.on{opacity:1;transform:none}
+.pbar2{position:relative;height:44px;border-radius:12px;background:rgba(0,0,0,.3);
+  border:1px solid rgba(232,185,63,.18);overflow:hidden}
+.pmark{position:absolute;top:0;bottom:0;width:3px;transition:left 1.1s var(--ease)}
+.pmark.you{background:var(--dim)}
+.pmark.real{background:var(--ok);box-shadow:0 0 16px rgba(111,206,122,.7)}
+.pmark span{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:1.2px;padding:3px 9px;border-radius:9px;
+  background:rgba(9,14,8,.9)}
+.pmark.you span{color:var(--dim);top:26%}
+.pmark.real span{color:var(--ok);top:74%}
+.pfact{margin-top:16px;font-size:1.04rem;line-height:1.6;color:var(--text)}
+.pfact b{color:var(--ok);font-weight:700}
+
+/* ===== A RÉGUA DA OPINIÃO — sem resposta certa ===== */
+.stk{width:100%;max-width:640px;margin:6px auto 0}
+.stmt{border-radius:17px;padding:20px 22px;margin-bottom:14px;
+  border:1px solid rgba(232,185,63,.16);
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:.3s var(--ease)}
+.stmt.done{border-color:rgba(232,185,63,.42);background:linear-gradient(160deg,rgba(232,185,63,.1),rgba(0,0,0,.24))}
+.stmt .txt{font-size:1.1rem;line-height:1.45;font-weight:600;margin-bottom:16px}
+.track3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pos{padding:12px 8px;border-radius:12px;cursor:pointer;transition:.28s var(--ease);
+  border:1px solid rgba(232,185,63,.18);background:rgba(0,0,0,.24);text-align:center;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+.pos:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+.pos.on{background:var(--accent);color:#1c2415;border-color:var(--accent);font-weight:700;
+  box-shadow:0 6px 18px rgba(232,185,63,.32)}
+.why{margin-top:14px;padding-top:14px;border-top:1px solid rgba(232,185,63,.14);
+  display:none;animation:up .4s var(--ease) both}
+.stmt.done .why{display:block}
+.why .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:1.8px;color:var(--dim);
+  text-transform:uppercase;margin-bottom:9px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== A FORJA — as regras de escrita do -est ===== */
+.forge{width:100%;max-width:560px;margin:4px auto 0;text-align:center}
+.fword{font-family:var(--disp);font-size:clamp(2.4rem,6vw,3.4rem);font-weight:900;
+  line-height:1.1;letter-spacing:-.01em;min-height:1.2em;margin:6px 0 4px;
+  font-variation-settings:'opsz' 144,'SOFT' 20,'WONK' 0;transition:.3s var(--ease)}
+.fword .add{color:var(--accent);display:inline-block;animation:letterIn .45s var(--ease) both}
+.fword .drop{color:var(--no);text-decoration:line-through;opacity:.5}
+@keyframes letterIn{from{opacity:0;transform:translateY(-14px) scale(.7)}to{opacity:1;transform:none}}
+.fbase{font-family:var(--mono);font-size:.66rem;letter-spacing:1.7px;color:var(--dim);
+  text-transform:uppercase;margin-bottom:2px}
+.frules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-top:22px}
+.frule{border-radius:15px;padding:15px 13px;cursor:pointer;transition:.3s var(--ease);
+  border:1px solid rgba(232,185,63,.2);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font-size:1rem;font-weight:600;line-height:1.35}
+.frule small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:1.2px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.frule:hover{transform:translateY(-4px);border-color:var(--accent)}
+.frule.ok{border-color:var(--ok);background:rgba(111,206,122,.15);animation:pop .4s var(--ease)}
+.frule.bad{border-color:var(--no);animation:shake .42s}
+.frule.dead{opacity:.28;pointer-events:none}
+.fdone{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:1.7px;color:var(--ok);text-transform:uppercase;
+  opacity:0;transition:.4s var(--ease)}
+.fdone.on{opacity:1}
+
+/* ===== O LIVRO DE RECORDES — substitui a roleta ===== */
+.book{width:100%;max-width:640px;margin:4px auto 0;
+  background:linear-gradient(158deg,rgba(255,247,230,.07),rgba(255,247,230,.02));
+  border:1px solid rgba(232,185,63,.22);border-radius:20px;padding:24px 26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.bkh{font-family:var(--mono);font-size:.62rem;letter-spacing:2.4px;color:var(--accent);
+  text-transform:uppercase;text-align:center;padding-bottom:14px;margin-bottom:16px;
+  border-bottom:1px solid rgba(232,185,63,.18)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:11px}
+.slot2{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;
+  cursor:pointer;transition:.3s var(--ease);border:1px dashed rgba(232,185,63,.3);
+  background:rgba(0,0,0,.22);text-align:left}
+.slot2:hover{border-color:var(--accent);background:rgba(232,185,63,.09);transform:translateX(3px)}
+.slot2 .rib{width:26px;height:26px;flex-shrink:0;border-radius:50%;
+  border:2px dashed rgba(232,185,63,.4);transition:.4s var(--ease)}
+.slot2 .cat{font-size:.97rem;font-weight:600;line-height:1.3}
+.slot2.done{border-style:solid;border-color:var(--ok);background:rgba(111,206,122,.13);cursor:default}
+.slot2.done .rib{border:none;background:var(--ok);
+  box-shadow:0 0 0 3px rgba(111,206,122,.2);animation:pop .45s var(--ease)}
+.slot2.done .cat{color:var(--ok)}
+.slot2.open{border-style:solid;border-color:var(--accent);box-shadow:0 0 22px rgba(232,185,63,.22)}
+.bkq{margin-top:18px;opacity:0;transform:translateY(12px);transition:.45s var(--ease)}
+.bkq.on{opacity:1;transform:none}
+
+/* ===== O INTRUSO — substitui o rapid fire ===== */
+.odd{width:100%;max-width:620px;margin:4px auto 0}
+.oline{position:relative;padding:17px 20px 17px 52px;border-radius:15px;margin-bottom:11px;
+  cursor:pointer;transition:.3s var(--ease);font-size:1.1rem;line-height:1.4;
+  border:1px solid rgba(232,185,63,.16);
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
+.oline::before{content:'';position:absolute;left:19px;top:50%;transform:translateY(-50%);
+  width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(232,185,63,.4);transition:.3s}
+.oline:hover{border-color:var(--accent);transform:translateX(4px)}
+.oline:hover::before{border-color:var(--accent)}
+.oline.hit{border-color:var(--ok);background:rgba(111,206,122,.15);animation:pop .4s var(--ease)}
+.oline.hit::before{background:var(--ok);border-color:var(--ok)}
+.oline.safe{opacity:.34;pointer-events:none}
+.oline.miss{border-color:var(--no);animation:shake .42s}
+.oround{font-family:var(--mono);font-size:.62rem;letter-spacing:2.4px;color:var(--accent2);
+  text-transform:uppercase;text-align:center;margin-bottom:14px}
+.ofix{margin-top:12px;font-size:1.02rem;color:var(--ok);font-weight:600;
+  opacity:0;transition:.4s var(--ease)}
+.ofix.on{opacity:1}
+
+/* ===== A REGRA DO PLURAL ===== */
+.rule2{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;
+  padding:22px 20px;margin:2px 0 18px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(232,185,63,.1),rgba(0,0,0,.28));
+  border:1px solid rgba(232,185,63,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.rside{text-align:center}
+.rside .lb{font-family:var(--mono);font-size:.58rem;letter-spacing:1.4px;color:var(--dim);
+  text-transform:uppercase;margin-bottom:8px}
+.rside .wd{font-family:var(--disp);font-size:1.7rem;font-weight:900;color:var(--text);line-height:1}
+.rside .wd .s{color:var(--accent);position:relative;display:inline-block;animation:sPop 2.4s infinite}
+@keyframes sPop{0%,72%,100%{transform:scale(1);opacity:.85}80%{transform:scale(1.42);opacity:1}}
+.rarrow{color:var(--accent2);display:flex;flex-direction:column;align-items:center;gap:5px}
+.rarrow small{font-family:var(--mono);font-size:.55rem;letter-spacing:1.3px;color:var(--dim);text-transform:uppercase}
+
+/* ===== QUADRANTE 2x2 ===== */
+.quad{display:grid;grid-template-columns:auto 1fr 1fr;gap:11px;width:100%;max-width:580px;margin:6px auto 0}
+.qh{font-family:var(--mono);font-size:.62rem;letter-spacing:1.4px;color:var(--accent);
+  text-transform:uppercase;display:flex;align-items:center;justify-content:center;padding:4px}
+.qs{font-family:var(--mono);font-size:.62rem;letter-spacing:1.4px;color:var(--accent);
+  text-transform:uppercase;display:flex;align-items:center;padding-right:6px;writing-mode:vertical-rl;
+  transform:rotate(180deg);justify-content:center}
+.qc{aspect-ratio:2/1;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  border:1px dashed rgba(232,185,63,.32);background:rgba(0,0,0,.26);transition:.3s var(--ease);
+  font-family:var(--disp);font-size:1.72rem;font-weight:900;color:transparent;cursor:pointer}
+.qc:hover{border-color:var(--accent);background:rgba(232,185,63,.09)}
+.qc.aim{border-style:solid;border-color:var(--accent);box-shadow:0 0 26px rgba(232,185,63,.3)}
+.qc.ok{border-style:solid;border-color:var(--ok);background:rgba(111,206,122,.14);color:var(--ok);
+  cursor:default;animation:pop .4s var(--ease)}
+.qc.bad{animation:shake .42s;border-color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.chip{font-family:var(--disp);font-size:1.42rem;font-weight:900;color:var(--accent);
+  padding:12px 26px;border-radius:14px;cursor:pointer;transition:.28s var(--ease);
+  background:linear-gradient(160deg,rgba(232,185,63,.14),rgba(0,0,0,.3));
+  border:1px solid rgba(232,185,63,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.chip:hover{transform:translateY(-3px);border-color:var(--accent)}
+.chip.on{background:var(--accent);color:#1c2415;box-shadow:0 8px 22px rgba(232,185,63,.4)}
+.chip.used{opacity:.22;pointer-events:none}
+
+/* ===== CONSTRUTOR DE FRASE ===== */
+.slot{min-height:66px;border-radius:16px;border:1px dashed rgba(232,185,63,.3);
+  background:rgba(0,0,0,.28);display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  justify-content:center;padding:14px 18px;margin:4px 0 6px;transition:.3s}
+.slot.ok{border-style:solid;border-color:var(--ok);background:rgba(111,206,122,.12)}
+.slot.bad{animation:shake .42s;border-color:var(--no)}
+.slot .ph{font-family:var(--mono);font-size:.7rem;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+.word{padding:11px 19px;border-radius:12px;font-size:1.12rem;font-weight:600;cursor:pointer;
+  transition:.26s var(--ease);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(232,185,63,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.word:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(232,185,63,.13)}
+.word.used{opacity:.2;pointer-events:none}
+.word.placed{background:rgba(232,185,63,.2);border-color:var(--accent)}
+
+/* ===== ROLETA ===== */
+.wheelbox{position:relative;width:min(400px,80vw);margin:10px auto 0;
+  filter:drop-shadow(0 24px 50px rgba(0,0,0,.6))}
+.wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;
+  transition:transform 4.6s cubic-bezier(.12,.82,.15,1)}
+/* aro dourado externo */
+.wheelbox::before{content:'';position:absolute;inset:-9px;border-radius:50%;z-index:0;
+  background:conic-gradient(from 0deg,#e8b93f,#6d7a2c,#e8b93f,#6d7a2c,#e8b93f);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.6)}
+.wheelbox::after{content:'';position:absolute;inset:-2px;border-radius:50%;z-index:1;
+  pointer-events:none;box-shadow:inset 0 0 40px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.18)}
+.wheel{z-index:1}
+.seg{position:absolute;inset:0;pointer-events:none}
+.seg .lbl{position:absolute;top:7%;left:50%;transform:translateX(-50%);
+  font-family:var(--disp);font-size:1.15rem;font-weight:900;color:rgba(28,18,8,.85);
+  text-shadow:0 1px 1px rgba(255,255,255,.25)}
+/* raios finos separando as fatias */
+.spoke{position:absolute;left:50%;top:0;width:1px;height:50%;transform-origin:bottom;
+  background:rgba(28,18,8,.22);pointer-events:none;z-index:2}
+.pin{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:5;
+  width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;
+  border-top:26px solid var(--accent);filter:drop-shadow(0 4px 7px rgba(0,0,0,.7))}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;
+  width:31%;height:31%;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#1e2618,#0f150d);
+  border:2px solid rgba(232,185,63,.55);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.28s var(--ease);font-family:var(--mono);font-size:.72rem;
+  letter-spacing:1.4px;color:var(--accent);text-transform:uppercase;text-align:center;padding:8px;
+  box-shadow:0 6px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.hub:hover{background:radial-gradient(circle at 40% 35%,#eec658,#d9722e);color:#1c2415;
+  border-color:var(--accent);transform:translate(-50%,-50%) scale(1.06)}
+.hub.spin{pointer-events:none;opacity:.55}
+.qcard{margin-top:26px;opacity:0;transform:translateY(16px);transition:.55s var(--ease)}
+.qcard.on{opacity:1;transform:none}
+
+.clueshot{width:100%;max-width:420px;aspect-ratio:4/3;margin:0 auto 20px;border-radius:18px;
+  background:#161d13 center/cover no-repeat;border:1px solid rgba(232,185,63,.25);
+  box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:clueIn .8s var(--ease) both}
+@keyframes clueIn{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:13px;margin-top:16px}
+.pick{position:relative;overflow:hidden;border-radius:16px;cursor:pointer;transition:.3s var(--ease);
+  border:1px solid rgba(232,185,63,.18);background:rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.pick .im{width:100%;aspect-ratio:4/3;background:#161d13 center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;transition:.35s var(--ease)}
+.pick .im svg{width:34px;height:34px;color:rgba(232,185,63,.5);stroke-width:1.4}
+.pick .lb{padding:14px 13px;font-size:1.02rem;font-weight:600;line-height:1.35;text-align:center;
+  border-top:1px solid rgba(232,185,63,.14);transition:.28s}
+.pick:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.pick:hover .im{transform:scale(1.05)}
+.pick.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 36px rgba(0,0,0,.5)}
+.pick.on .lb{background:var(--accent);color:#1c2415}
+.pick .no{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;
+  background:rgba(9,14,8,.8);border:1px solid rgba(232,185,63,.3);color:var(--accent);
+  font-family:var(--mono);font-size:.64rem;display:flex;align-items:center;justify-content:center}
+
+/* tempo de fala — cronômetro, não gravador */
+.timer{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(232,185,63,.14)}
+.timer .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:1.7px;color:var(--dim);
+  text-transform:uppercase;white-space:nowrap}
+.tstart{background:transparent;border:1px solid rgba(232,185,63,.4);color:var(--accent);
+  padding:7px 15px;border-radius:20px;font-family:var(--mono);font-size:.72rem;letter-spacing:1.4px;
+  cursor:pointer;transition:.25s;text-transform:uppercase}
+.tstart:hover{background:var(--accent);color:#1c2415}
+.tstart.run{border-color:var(--dim);color:var(--dim);cursor:default}
+.timer-old{display:flex;align-items:center;gap:12px;margin-top:15px}
+.tbar{flex:1;height:7px;background:rgba(0,0,0,.42);border-radius:4px;overflow:hidden}
+.tfill{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width 1s linear}
+.tnum{font-family:var(--mono);font-size:.9rem;color:var(--accent);min-width:44px}
+
+/* teacher notes */
+.tn{position:fixed;top:0;right:-430px;width:410px;max-width:94vw;height:100%;z-index:120;
+  background:rgba(18,12,8,.98);backdrop-filter:blur(26px);border-left:1px solid var(--line);
+  padding:26px 26px 30px;transition:right .42s var(--ease);overflow-y:auto;text-align:left}
+.tn.open{right:0}
+.tnh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tnh h4{font-family:var(--disp);color:var(--accent);font-size:1.3rem}
+.tnx{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);
+  width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1.2rem;line-height:1;transition:.25s}
+.tnx:hover{background:var(--no);border-color:var(--no)}
+.blk{margin-bottom:17px;padding-left:13px;border-left:2px solid var(--line)}
+.blk b{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:1.3px;
+  color:var(--accent2);text-transform:uppercase;margin-bottom:5px}
+.blk p{font-size:.93rem;color:var(--dim);line-height:1.55}
+
+.fb{margin-top:14px;font-size:1rem;font-weight:600;min-height:24px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.burst{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.burst .txt{font-family:var(--disp);font-size:clamp(2.2rem,6.5vw,4.6rem);font-weight:900;color:var(--accent);
+  text-shadow:0 0 50px rgba(232,185,63,.85);animation:burst 1.5s var(--ease) forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.05)}
+  70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.14)}}
+.conf{position:fixed;width:9px;height:14px;z-index:199;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(760deg);opacity:0}}
+
+/* cartões de gramática — as quatro ferramentas */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px;width:100%;margin:4px 0}
+.gc{position:relative;overflow:hidden;border-radius:20px;padding:26px 22px 22px;text-align:center;
+  background:linear-gradient(165deg,rgba(232,185,63,.11),rgba(0,0,0,.32) 70%);
+  border:1px solid rgba(232,185,63,.22);transition:.34s var(--ease);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.gc::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,185,63,.7),transparent)}
+.gc:hover{border-color:var(--accent);transform:translateY(-6px);
+  box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.gc .w{font-family:var(--disp);font-size:2.35rem;font-weight:900;color:var(--accent);
+  line-height:1.02;margin-bottom:12px;letter-spacing:-.02em;
+  font-variation-settings:'opsz' 40,'SOFT' 40,'WONK' 1}
+.gc .m{font-size:.9rem;color:var(--dim);line-height:1.6;letter-spacing:.2px;
+  padding-top:11px;border-top:1px solid rgba(232,185,63,.14)}
+.gc .m em{font-style:normal;color:var(--text);font-weight:600}
+
+.jn{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  border:1px solid rgba(232,185,63,.15);border-radius:16px;padding:16px 20px;
+  margin-top:11px;text-align:left;font-size:1.06rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.jn b{color:var(--accent);font-family:var(--mono);font-size:.68rem;letter-spacing:1.3px;
+  display:block;margin-bottom:5px;text-transform:uppercase}
+/* linha singular → plural */
+.pair{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:17px 22px;font-size:1.1rem;border-radius:15px;margin-top:10px;transition:.28s var(--ease);
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  border:1px solid rgba(232,185,63,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pair:hover{border-color:rgba(232,185,63,.4);transform:translateX(4px)}
+.pair .sg{color:var(--dim)}
+.pair .pl{color:var(--accent);font-weight:700}
+input.txt{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:13px 17px;
+  color:var(--text);font-size:1.04rem;width:100%;max-width:420px;outline:none;transition:.25s;font-family:var(--body)}
+input.txt:focus{border-color:var(--accent)}
+@media(max-width:780px){.panel{padding:22px 18px}.tn{width:100%;right:-100%}.room{max-height:38vh}}
+
+</style>
+</head>
+<body>
+<div class="shot" id="shot"></div>
+<div class="amb"><div class="glow g1"></div><div class="glow g2"></div><div class="grain"></div><div class="vig"></div></div>
+
+<div class="top">
+  <div class="brand" data-wl-lock>WOLF LABS <em>A1</em></div>
+  <div class="chapter" id="chap"></div>
+  <div class="tools">
+    <div class="xp"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      <span id="xp">0</span> XP <span class="streak" id="stk"></span></div>
+    <button class="tool" id="trBtn" title="Show Portuguese">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 5h10M9 3v2c0 5-2.5 9-6 11"/><path d="M6 11c1.5 3 4 5 7 6"/><path d="m13 21 4-10 4 10M14.5 17h5"/></svg></button>
+    <button class="tool" id="tnBtn" title="Teacher Guide">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6v3H9z"/><path d="M15 4.5h2.5A1.5 1.5 0 0 1 19 6v13.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5V6a1.5 1.5 0 0 1 1.5-1.5H9"/><path d="M9 11h6M9 15h4"/></svg></button>
+    <button class="tool" id="bdBtn" title="The Board — your notes" style="position:relative">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><path d="M7 8h7M7 11h4"/></svg></button>
+    <button class="tool" id="fsBtn" title="Fullscreen">
+      <svg class="ic" id="fsIco" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+  </div>
+</div>
+
+<div class="bscrim" id="bscrim"></div>
+<aside class="board2" id="board2" aria-label="Teacher board">
+  <div class="bh">
+    <h3>The Board</h3>
+    <button class="x" id="bdX" aria-label="Close">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="tags">
+    <button class="tg" data-t="WORD">word</button>
+    <button class="tg no" data-t="FIX">fix</button>
+    <button class="tg" data-t="GOOD">good</button>
+    <button class="tg" data-t="ASK">ask</button>
+    <button class="tg" data-t="SCENE">scene</button>
+  </div>
+  <textarea id="bdTxt" placeholder="Notes for this student. Everything stays on this computer."></textarea>
+  <div class="saved" id="bdSaved">saved</div>
+  <div class="bf">
+    <button id="bdCopy">Copy</button>
+    <button id="bdDl">Download</button>
+    <button id="bdClear">Clear</button>
+  </div>
+</aside>
+
+<div class="stage" id="stage"></div>
+
+<div class="bot">
+  <button class="nav" id="prev" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <div class="count" id="cnt"></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <button class="nav" id="next" aria-label="Next"><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+
+<div class="tn" id="tn">
+  <div class="tnh"><h4>Teacher Guide</h4><button class="tnx" id="tnClose" aria-label="Close">&times;</button></div>
+  <div id="tnBody"></div>
+</div>
+<div class="gloss" id="gloss"></div>
+
+<script>
+/* ============ SOUND FX (sintetizado — nada de voz robótica) ============ */
+const AU={ctx:null,on:true,
+ init(){if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)()},
+ t(f,d,ty='sine',v=.14,sl=0){if(!this.on)return;this.init();
+  const c=this.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type=ty;o.frequency.setValueAtTime(f,c.currentTime);
+  if(sl)o.frequency.exponentialRampToValueAtTime(sl,c.currentTime+d);
+  g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(v,c.currentTime+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)},
+ click(){this.t(620,.07,'triangle',.09)},
+ correct(){this.t(660,.12);setTimeout(()=>this.t(880,.22),90)},
+ wrong(){this.t(190,.26,'sawtooth',.1,120)},
+ unlock(){[523,659,784].forEach((f,i)=>setTimeout(()=>this.t(f,.3,'triangle',.13),i*95))},
+ clear(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>this.t(f,.5,'sine',.15),i*130))}};
+
+/* ============ TEXTO: "English||Português" ============ */
+function T(s){
+  const [en,pt]=String(s).split('||');
+  return G(en)+(pt?`<span class="pt">${pt}</span>`:'');
+}
+function TB(s){
+  const [en,pt]=String(s).split('||');
+  return G(en)+(pt?`<div class="ptb">${pt}</div>`:'');
+}
+/* ~word~ vira item clicável do glossário */
+function G(s){return String(s).replace(/~([^~]+)~/g,(m,w)=>`<b class="g" data-g="${w.toLowerCase()}">${w}</b>`);}
+
+/* ============ GLOSSÁRIO ============ */
+const GLOSS={
+ 'judge':{c:'noun / verb',d:'A person who decides who wins. Or the act of deciding.',
+   e:'You are the judge today.',pt:'juiz / julgar'},
+ 'fair':{c:'noun',d:'An outdoor event with games, food and prizes.',
+   e:'The fair is open until sunset.',pt:'feira'},
+ 'ribbon':{c:'noun',d:'A long piece of cloth. You give it to a winner.',
+   e:'The blue ribbon is for first place.',pt:'fita / laço'},
+ 'prize':{c:'noun',d:'A thing you win in a game or competition.',
+   e:'Four prizes, one afternoon.',pt:'prêmio'},
+ 'pumpkin':{c:'noun',d:'A big round orange vegetable.',
+   e:'That pumpkin is the biggest.',pt:'abóbora'},
+ 'heaviest':{c:'adjective · superlative',d:'The one with the most weight. From: heavy.',
+   e:'This box is the heaviest.',pt:'o mais pesado'},
+ 'sunset':{c:'noun',d:'The time when the sun goes down.',
+   e:'You have until sunset.',pt:'pôr do sol'},
+ 'crowd':{c:'noun',d:'A lot of people in one place.',
+   e:'The crowd is waiting.',pt:'multidão'},
+ 'winner':{c:'noun',d:'The person who wins.',
+   e:'And the winner is...',pt:'vencedor'},
+ 'weigh':{c:'verb',d:'To find out how heavy something is.',
+   e:'We weigh the pumpkins first.',pt:'pesar'},
+ 'taste':{c:'verb / noun',d:'To put food in your mouth to know if it is good.',
+   e:'Taste all three cakes.',pt:'provar / sabor'},
+ 'baker':{c:'noun',d:'A person who makes bread and cakes.',
+   e:'The baker is not happy.',pt:'padeiro'},
+ 'angry':{c:'adjective',d:'Not happy. Feeling bad about something.',
+   e:'The baker is angry with you.',pt:'com raiva'},
+ 'fault':{c:'noun',d:'When something is your responsibility.',
+   e:'It is not my fault.',pt:'culpa'},
+ 'proud':{c:'adjective',d:'Happy about something good you did.',
+   e:'I am proud of this cake.',pt:'orgulhoso'}
+};
+const gEl=document.getElementById('gloss');
+function openGloss(word,x,y){
+  const g=GLOSS[word];if(!g)return;
+  AU.click();
+  gEl.innerHTML=`<button class="gx" aria-label="Close">&times;</button>
+    <h5>${word}</h5><div class="cls">${g.c}</div>
+    <p>${g.d}</p><div class="ex">"${g.e}"</div>
+    <div class="pt" style="margin-left:0">${g.pt}</div>`;
+  gEl.classList.add('on');
+  const w=gEl.offsetWidth,h=gEl.offsetHeight;
+  gEl.style.left=Math.max(12,Math.min(x-w/2,innerWidth-w-12))+'px';
+  gEl.style.top=(y-h-16<12?y+24:y-h-16)+'px';
+  gEl.querySelector('.gx').onclick=()=>gEl.classList.remove('on');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.g');
+  if(t){const r=t.getBoundingClientRect();openGloss(t.dataset.g,r.left+r.width/2,r.top);return;}
+  if(!e.target.closest('.gloss'))gEl.classList.remove('on');
+});
+
+/* ============ ESTADO ============ */
+const S={i:0,xp:0,streak:0,journal:[],found:[]};
+function addXP(n){S.xp+=n;const el=document.getElementById('xp');
+ const from=+el.textContent,to=S.xp,t0=performance.now();
+ (function tick(t){const p=Math.min((t-t0)/450,1);el.textContent=Math.round(from+(to-from)*p);
+  if(p<1)requestAnimationFrame(tick)})(t0);}
+function hit(){S.streak++;const s=document.getElementById('stk');
+ if(S.streak>=2){s.textContent='🔥 '+S.streak;s.classList.add('show')}}
+function miss(){S.streak=0;document.getElementById('stk').classList.remove('show')}
+function burst(txt){AU.clear();
+ const d=document.createElement('div');d.className='burst';
+ d.innerHTML='<div class="txt">'+txt+'</div>';document.body.appendChild(d);
+ for(let i=0;i<70;i++){const c=document.createElement('div');c.className='conf';
+  c.style.left=Math.random()*100+'vw';c.style.top='-20px';
+  c.style.background=['#e8b93f','#d9722e','#6fce7a','#f9f7ec'][i%4];
+  c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3200);}
+ setTimeout(()=>d.remove(),1600);}
+
+/* ============================================================
+   THE HIDDEN PRESENT — 26 scenes
+   ============================================================ */
+const L=[
+
+/* 0 */{type:'protocol',beat:'—',bg:'img/bg-fair.jpg',ch:'Teacher Guide',
+ teacher:{sec:'—',
+  do:'About one hour. Target: superlatives only — the -est ending, the most + long adjectives, and the irregulars best and worst. Comparatives are NOT taught here.',
+  watch:'Two classic errors: "the most big" instead of "the biggest", and "the goodest" instead of "the best".',
+  stuck:'Always go back to the podium. Gold step = the -est. One winner, never two.',
+  strong:'Ask them to judge their own street, school or family, live.'}},
+
+/* 1 */{type:'open',beat:'HIT',i:1,bg:'img/bg-fair.jpg',ch:'Chapter 1 · The Job',
+ kick:'A1 · A STORY IN FOUR PRIZES',
+ t:'The Judge',
+ story:'Saturday. The Riverside ~fair~ is open. The ~crowd~ is waiting for you.||Sábado. A feira de Riverside está aberta. A multidão está esperando por você.',
+ cta:'Take the clipboard',
+ teacher:{sec:'1 min',do:'Read it like a announcer. Build the moment before anything else.',
+  watch:'Curiosity. This is the hook.',
+  stuck:'Let them click the underlined words. That is the glossary.',
+  strong:'Ask: "Have you ever been to a fair?"'}},
+
+/* 2 */{type:'open',beat:'HIT',bg:'img/bg-fair.jpg',ch:'Chapter 1 · The Job',
+ kick:'The job',
+ t:'Four ribbons. One afternoon.',
+ story:'You are the ~judge~ today. Four ~prize~ ribbons. And only until ~sunset~.||Você é o juiz hoje. Quatro fitas de prêmio. E só até o pôr do sol.',
+ lead:'The biggest pumpkin. The fastest runner. The best cake. The most beautiful flower.||A abóbora maior. O corredor mais rápido. O melhor bolo. A flor mais bonita.',
+ cta:'Start judging',
+ teacher:{sec:'2 min',do:'Read the four prizes out loud, slowly. Those four phrases are the whole lesson.',
+  watch:'They should notice the pattern: THE + something + EST.',
+  stuck:'Turn on the translation button at the top.',
+  strong:'Ask which prize they would like to win.'}},
+
+/* 3 */{type:'speak',beat:'SPEAK',bg:'img/bg-fair.jpg',ch:'Chapter 1 · The Job',
+ t:'Before the crowd',
+ lead:'Every judge has a favourite.||Todo juiz tem um preferido.',
+ prompt:'Which prize is the most interesting for you?',
+ promptPt:'Qual prêmio é o mais interessante para você?',
+ picks:[{l:'The biggest pumpkin',ic:'pumpkin',img:'img/pick/pumpkin.jpg'},
+        {l:'The fastest runner',ic:'run',img:'img/pick/runner.jpg'},
+        {l:'The best cake',ic:'cake',img:'img/pick/cake.jpg'},
+        {l:'The most beautiful flower',ic:'flower',img:'img/pick/flower.jpg'}],
+ starters:['The most interesting is...','I like... because...'],
+ sec:120,
+ teacher:{sec:'5 min',do:'Let them choose and then say why. Do not correct the grammar yet — just let them talk.',
+  watch:'They will copy the phrase from the card. That is exactly what you want.',
+  stuck:'Choose one yourself and say why first.',
+  strong:'Ask them to rank all four, from best to worst.'},
+ journal:'favourite prize'},
+
+/* 4 */{type:'grammar',beat:'LEARN',bg:'img/bg-fair.jpg',ch:'Chapter 1 · The Rules',
+ t:'Three ways to win',
+ lead:'One winner. Never two.||Um vencedor. Nunca dois.',
+ cards:[{w:'-est',m:'SHORT words · big, fast, old',s:'the biggest',img:'img/detail/est.jpg'},
+        {w:'the most',m:'LONG words · beautiful, expensive',s:'the most beautiful',img:'img/detail/most.jpg'},
+        {w:'the best',m:'IRREGULAR · good becomes best',s:'the best cake',img:'img/detail/best.jpg'},
+        {w:'the worst',m:'IRREGULAR · bad becomes worst',s:'the worst dancer',img:'img/detail/worst.jpg'}],
+ teacher:{sec:'3 min',do:'Count the syllables together. One or two syllables take -est. Three or more take the most.',
+  watch:'"The most big" is the error to kill here. Name it out loud.',
+  stuck:'Clap the syllables: BIG is one clap. BEAU-TI-FUL is three.',
+  strong:'Give new adjectives and ask which rule applies.'}},
+
+/* 5 */{type:'podium',beat:'SPEAK',bg:'img/bg-fair.jpg',ch:'Chapter 2 · The Pumpkins',
+ t:'~Weigh~ the pumpkins',
+ lead:'Put them on the podium. Say the sentence as you place each one.||Ponha no pódio. Diga a frase ao colocar cada uma.',
+ unit:'kg',
+ sup:'the biggest',
+ runners:[{n:'Mr Ford',v:41,img:'img/pod/pumpkin-a.jpg',ic:'pumpkin'},
+          {n:'Mrs Alves',v:58,img:'img/pod/pumpkin-b.jpg',ic:'pumpkin'},
+          {n:'The school',v:33,img:'img/pod/pumpkin-c.jpg',ic:'pumpkin'}],
+ teacher:{sec:'6 min',do:'They must SAY it before clicking: "Mrs Alves has the biggest pumpkin." Gold step first.',
+  watch:'The gold step is the superlative. That is the whole grammar, in one image.',
+  stuck:'Read the numbers out loud together, then ask: which is the biggest?',
+  strong:'Ask for the second and third in full sentences too.'},
+ journal:'the pumpkins'},
+
+/* 6 */{type:'clue',beat:'WIN',bg:'img/bg-fair.jpg',ch:'Chapter 2 · The Pumpkins',
+ shot:'img/clue/ribbon-blue.jpg',
+ t:'First ribbon',
+ story:'Fifty-eight kilos. Mrs Alves cries a little. The ~crowd~ claps.||Cinquenta e oito quilos. A senhora Alves chora um pouco. A multidão aplaude.',
+ lead:'Three ribbons left.||Faltam três fitas.',
+ xp:100,
+ teacher:{sec:'1 min',do:'Celebrate. They just used a superlative to make a real decision.',
+  watch:'Energy. This is the recharge point.',stuck:'—',strong:'—'}},
+
+/* 7 */{type:'quiz',beat:'ASK',bg:'img/bg-fair.jpg',ch:'Chapter 2 · The Pumpkins',
+ t:'Write it on the card',
+ lead:'The prize card needs the correct phrase.||O cartão do prêmio precisa da frase certa.',
+ opts:[{l:'the biggest pumpkin',ok:true},{l:'the most big pumpkin',ok:false},
+       {l:'the bigger pumpkin',ok:false},{l:'the biggest pumpkins',ok:false}],
+ good:'Short word, so -est. And one winner, so singular.||Palavra curta, então -est. E um vencedor, então singular.',
+ bad:'Count the syllables. BIG is one.||Conte as sílabas. BIG tem uma.',
+ teacher:{sec:'2 min',do:'Ask why the other three are wrong, one by one.',
+  watch:'Option D is plural. Superlative means ONE.',
+  stuck:'Cover the wrong options and leave two.',
+  strong:'Ask for the same phrase with heavy, wide and round.'}},
+
+/* 8 */{type:'speak',beat:'SPEAK',bg:'img/bg-fair.jpg',ch:'Chapter 2 · The Pumpkins',
+ t:'Announce it',
+ lead:'The microphone is on. The crowd is quiet.||O microfone está ligado. A multidão está quieta.',
+ prompt:'Announce the winner to the crowd. Three sentences.',
+ promptPt:'Anuncie o vencedor para a multidão. Três frases.',
+ starters:['The winner is...','It is the biggest...','Congratulations to...'],
+ sec:105,
+ teacher:{sec:'4 min',do:'Ask for a real announcer voice, standing up. Energy changes fluency.',
+  watch:'The superlative must appear in the announcement, not just the name.',
+  stuck:'Model the first sentence, they do the rest.',
+  strong:'Ask them to interview the winner afterwards.'},
+ journal:'the announcement'},
+
+/* 9 */{type:'predict',beat:'ASK',bg:'img/bg-fair.jpg',ch:'Chapter 3 · The Height Check',
+ t:'The tallest man ever',
+ ask:'Who is ~the tallest~ man in the world? How tall is he?',
+ askPt:'Quem é o homem mais alto do mundo?',
+ starters:['I think he is from ...','Maybe ... centimetres.'],
+ lead:'Say it, then move the bar.||Fale, depois mova a barra.',
+ min:150,max:300,step:1,mid:190,unit:'cm',real:272,close:15,
+ fact:'Robert Wadlow, from the USA, was ~the tallest~ man ever. He was 272 cm.',
+ teacher:{sec:'2 min',do:'Let them move the slider and commit before you show anything. The guess must be locked first.',
+  watch:'The gap between the guess and the truth is the moment. Ask them to react out loud.',
+  stuck:'Give a reference: a door is about 200 cm.',
+  strong:'Ask how much taller he was than them, in centimetres.'},
+ journal:'the world record'},
+
+/* 9 */{type:'video',beat:'LEARN',bg:'img/bg-fair.jpg',ch:'Chapter 3 · The Height Check',
+ t:'Four friends, four heights',
+ lead:'First, guess. Who is the tallest?||Primeiro, chute. Quem é o mais alto?',
+ yt:'5VGtCbFclgk',start:7,end:52,
+ teacher:{sec:'3 min',do:'Guess before you play. Then play once, and again with pauses on each number.',
+  watch:'They must hear "I am the tallest" at the end. That is the target line.',
+  stuck:'Pause on each person and write the number down together.',
+  strong:'Ask who is the shortest, in a full sentence.'}},
+
+/* 10 */{type:'scale',beat:'SPEAK',bg:'img/bg-fair.jpg',ch:'Chapter 3 · The Height Check',
+ t:'Read the numbers',
+ lead:'The bars look almost the same. Read the numbers, then say it.||As barras parecem iguais. Leia os números e fale.',
+ unit:'m',
+ sup:'the tallest',
+ runners:[{n:'Georgie',v:1.70},{n:'Buli',v:1.76},{n:'Tim',v:1.88}],
+ teacher:{sec:'5 min',do:'These are the real numbers from the video. The bars are almost equal on purpose — they must read, not guess.',
+  watch:'Eighteen centimetres is a small difference on screen. Careless clicking gets punished here.',
+  stuck:'Say the three numbers out loud, slowly, before they click.',
+  strong:'Ask where Sian would go, with one metre seventy-two.'},
+ journal:'the height check'},
+
+/* 11 */{type:'clue',beat:'WIN',bg:'img/bg-fair.jpg',ch:'Chapter 3 · The Height Check',
+ shot:'img/clue/ribbon-red.jpg',
+ t:'Second ribbon',
+ story:'One metre eighty-eight. Tim is ~the tallest~ at the fair. And he knows it.||Um metro e oitenta e oito. Tim é o mais alto da feira. E ele sabe disso.',
+ lead:'Two ribbons left. And the cakes are waiting.||Faltam duas fitas. E os bolos estão esperando.',
+ xp:120,
+ teacher:{sec:'1 min',do:'Name one sentence they said well. Be specific.',
+  watch:'Confidence.',stuck:'—',strong:'—'}},
+
+/* 12 */{type:'forge',beat:'SPEAK',bg:'img/bg-fair.jpg',ch:'Chapter 4 · The Sign Painter',
+ t:'Paint the winning signs',
+ lead:'Choose the spelling rule. Then say the word.||Escolha a regra de escrita. Depois diga a palavra.',
+ rules:[{tag:'rule 1',label:'Just add -est'},
+        {tag:'rule 2',label:'Double the last letter'},
+        {tag:'rule 3',label:'Change y to i'},
+        {tag:'rule 4',label:'Drop the e'}],
+ words:[{base:'tall',rule:0,show:'tall<span class="add">est</span>',why:'Nothing changes. Just add -est.'},
+        {base:'big',rule:1,show:'big<span class="add">g</span><span class="add">est</span>',why:'One vowel, one consonant: double the g.'},
+        {base:'heavy',rule:2,show:'heav<span class="add">i</span><span class="add">est</span>',why:'The y becomes an i.'},
+        {base:'large',rule:3,show:'larg<span class="drop">e</span><span class="add">est</span>',why:'Drop the e, then add -est.'}],
+ teacher:{sec:'6 min',do:'This is the spelling half of the grammar. Say each word aloud after the rule is chosen.',
+  watch:'Rule 2 is the hardest. One vowel plus one consonant at the end means doubling.',
+  stuck:'Read the last three letters of the word out loud before choosing.',
+  strong:'Give hot, pretty and nice and ask which rule each one needs.'},
+ journal:'the spelling rules'},
+
+/* 14 */{type:'chat',beat:'ASK',bg:'img/bg-hero.jpg',ch:'Chapter 4 · The Cakes',
+ t:'The ~angry~ ~baker~',
+ lead:'He does not agree with you. Stay polite.||Ele não concorda com você. Continue educado.',
+ steps:[
+  {q:'"My cake is the goodest here!"',
+   opts:[{l:'You mean the best. And it is very good.',ok:true},{l:'Yes, it is the goodest.',ok:false}]},
+  {q:'"So why is Anna the winner?"',
+   opts:[{l:'Because her cake is the sweetest.',ok:true},{l:'Because her cake is the most sweet.',ok:false}]},
+  {q:'"Is my cake the worst, then?"',
+   opts:[{l:'No! It is the second best.',ok:true},{l:'No! It is the second better.',ok:false}]},
+  {q:'"So what IS my cake?"',
+   opts:[{l:'It is not bad at all.',ok:true},{l:'It is the not baddest.',ok:false}]}],
+ teacher:{sec:'4 min',do:'Play the baker. Be loud and a little unfair. Stay in character even when they make mistakes.',
+  watch:'Fluency under social pressure. They must correct him without being rude.',
+  stuck:'Read both options aloud, let them choose by ear.',
+  strong:'Go off script: "And who is the worst judge here?"'}},
+
+/* 15 */{type:'speak',beat:'SPEAK',bg:'img/bg-hero.jpg',ch:'Chapter 4 · The Cakes',
+ t:'Defend your decision',
+ lead:'The whole fair is listening now.||A feira inteira está escutando agora.',
+ prompt:'Explain your choice. Use three superlatives.',
+ promptPt:'Explique sua escolha. Use três superlativos.',
+ starters:['Anna has the sweetest...','His cake is the driest...','The fairest decision is...'],
+ sec:120,
+ teacher:{sec:'5 min',do:'Do not interrupt. Note the errors and give them all back at the end.',
+  watch:'How many superlatives appear without you asking.',
+  stuck:'One supporting question, then go silent again.',
+  strong:'Ask them to convince the baker, not just explain.'},
+ journal:'the defence'},
+
+/* 16 */{type:'clue',beat:'WIN',bg:'img/bg-fair.jpg',ch:'Chapter 4 · The Cakes',
+ shot:'img/clue/ribbon-green.jpg',
+ t:'Third ribbon',
+ story:'Anna takes the green ribbon. The baker takes a slice of her cake — and smiles.||Anna leva a fita verde. O padeiro pega um pedaço do bolo dela — e sorri.',
+ lead:'One ribbon left.||Falta uma fita.',
+ xp:140,
+ teacher:{sec:'1 min',do:'Point out that they handled a whole argument in English.',
+  watch:'Pride. Name it out loud.',stuck:'—',strong:'—'}},
+
+/* 17 */{type:'video',beat:'LEARN',bg:'img/bg-hero.jpg',ch:'Chapter 5 · Another Judge',
+ t:'You are not the only judge',
+ lead:'Watch. There is a judge in this video too.||Assista. Tem um juiz neste vídeo também.',
+ yt:'5VGtCbFclgk',start:165,end:207,
+ teacher:{sec:'3 min',do:'Point out that the video has a judge, exactly like the student. Then listen for the line "It is the best!"',
+  watch:'The judge says better, better, better — and then THE BEST. That is the jump from comparing to deciding.',
+  stuck:'Play it twice. The second time, stop right after "It is the best!"',
+  strong:'Ask whose cake was the worst, and why the judge never says that word.'}},
+
+/* 18 */{type:'podium',beat:'SPEAK',bg:'img/bg-fair.jpg',ch:'Chapter 5 · The Flowers',
+ t:'Back to your fair',
+ lead:'Last ribbon. This adjective is long — use THE MOST.||Última fita. Este adjetivo é longo — use THE MOST.',
+ unit:'pts',
+ sup:'the most beautiful',
+ runners:[{n:'The roses',v:71,img:'img/pod/flower-a.jpg',ic:'flower'},
+          {n:'The orchid',v:94,img:'img/pod/flower-b.jpg',ic:'flower'},
+          {n:'The daisies',v:63,img:'img/pod/flower-c.jpg',ic:'flower'}],
+ teacher:{sec:'5 min',do:'Full sentence before each click: "The orchid is the most beautiful."',
+  watch:'"The beautifulest" is the error here. Clap the syllables again.',
+  stuck:'Count with them: BEAU-TI-FUL, three claps, so the most.',
+  strong:'Add expensive, delicate and colourful.'},
+ journal:'the flowers'},
+
+/* 19 */{type:'quiz',beat:'ASK',bg:'img/bg-fair.jpg',ch:'Chapter 5 · The Flowers',
+ t:'Which rule?',
+ lead:'Two prizes, two different rules. Pick the correct pair.||Dois prêmios, duas regras. Escolha o par certo.',
+ opts:[{l:'the tallest / the most expensive',ok:true},{l:'the most tall / the expensivest',ok:false},
+       {l:'the tallest / the expensivest',ok:false},{l:'the most tall / the most expensive',ok:false}],
+ good:'TALL is short, so -est. EXPENSIVE is long, so the most.||TALL é curto, então -est. EXPENSIVE é longo, então the most.',
+ bad:'One syllable takes -est. Three take the most.||Uma sílaba pede -est. Três pedem the most.',
+ teacher:{sec:'2 min',do:'This is the summary question of the whole lesson. Take your time.',
+  watch:'If they get this, they have the rule.',
+  stuck:'Clap both adjectives before answering.',
+  strong:'Ask for two more pairs of their own.'}},
+
+/* 20 */{type:'clue',beat:'WIN',bg:'img/bg-clear.jpg',ch:'Chapter 5 · The Flowers',
+ shot:'img/clue/ribbon-gold.jpg',
+ t:'FOUR RIBBONS',
+ story:'The sun is going down. Four ribbons, four winners. And nobody ~angry~ — almost.||O sol está descendo. Quatro fitas, quatro vencedores. E ninguém com raiva — quase.',
+ lead:'You judged a whole fair in English.||Você julgou uma feira inteira em inglês.',
+ xp:200,
+ teacher:{sec:'1 min',do:'Big celebration. They solved four problems in a foreign language.',
+  watch:'This is the emotional peak. Do not rush it.',stuck:'—',strong:'—'}},
+
+/* 21 */{type:'oddone',beat:'SPEAK',bg:'img/bg-clear.jpg',ch:'Chapter 6 · The Newspaper',
+ t:'One mistake in each line',
+ lead:'The local paper got it wrong. Find the mistake, then say it correctly.||O jornal errou. Ache o erro e diga certo.',
+ rounds:[
+  {lines:['Mrs Alves grew the biggest pumpkin.','Tim is the most tall man at the fair.','Anna baked the best cake.'],
+   bad:1,fix:'Tim is the tallest man at the fair.'},
+  {lines:['The orchid is the most beautiful flower.','Buli is the fastest runner.','That was the goodest day of the year.'],
+   bad:2,fix:'That was the best day of the year.'},
+  {lines:['This is the heaviest pumpkin ever.','The judge was the most fair person here.','Georgie has the smallest garden.'],
+   bad:1,fix:'The judge was the fairest person here.'}],
+ teacher:{sec:'5 min',do:'They must read all three lines out loud before choosing. The ear catches what the eye misses.',
+  watch:'Round 3 is subtle — FAIR is short, so it takes -est, not the most.',
+  stuck:'Cover one line and compare the other two.',
+  strong:'Ask them to write a fourth wrong headline for you to fix.'},
+ journal:'the newspaper'},
+
+/* 22 */{type:'stance',beat:'ASK',bg:'img/bg-clear.jpg',ch:'Chapter 6 · The Hard Questions',
+ t:'No right answer',
+ lead:'What do you really think?||O que você acha mesmo?',
+ items:[
+  {t:'The biggest pumpkin is always the best pumpkin.',
+   s:['I agree because...','Size is not the most important...','The best one is...']},
+  {t:'The fastest runner is the best athlete.',
+   s:['That is true because...','Speed is not everything...','The best athlete is...']},
+  {t:'A judge must be the fairest person here.',
+   s:['Yes, because a judge...','It is the hardest job...','The fairest judge is...']}],
+ teacher:{sec:'6 min',do:'There is NO correct answer. The click only opens the talking. Never confirm or correct a position.',
+  watch:'Only correct the superlative form, never the opinion. This is the first scene in the lesson with no gabarito.',
+  stuck:'Take the opposite side yourself and let them push back.',
+  strong:'Ask them to argue the position they did NOT choose.'},
+ journal:'the hard questions'},
+
+/* 22 */{type:'recordbook',beat:'SPEAK',bg:'img/bg-clear.jpg',ch:'Chapter 6 · Your Record Book',
+ t:'Your own record book',
+ lead:'Six empty ribbons. Fill them with your real life.||Seis fitas vazias. Preencha com a sua vida de verdade.',
+ slots:[
+  {cat:'The tallest',q:'Who is the tallest in your family?',s:'The tallest is...'},
+  {cat:'The best cook',q:'Who cooks the best food in your house?',s:'The best food is...'},
+  {cat:'The oldest',q:'What is the oldest thing in your home?',s:'The oldest thing is...'},
+  {cat:'The most beautiful',q:'What is the most beautiful place in your city?',s:'The most beautiful place is...'},
+  {cat:'The earliest',q:'Who wakes up the earliest in your house?',s:'The earliest is...'},
+  {cat:'The biggest',q:'Which room is the biggest in your home?',s:'The biggest room is...'}],
+ teacher:{sec:'8 min',do:'Let them choose the order. Award a ribbon only after a full spoken sentence.',
+  watch:'They must reuse the superlative from the category inside the answer.',
+  stuck:'Answer one yourself first, then hand the book back.',
+  strong:'Ask them to add a seventh category of their own.'},
+ journal:'record book'},
+
+/* 23 */{type:'review',beat:'ASK',bg:'img/bg-clear.jpg',ch:'Chapter 6 · Your Records',
+ t:'Before you go home',
+ lead:'Three last checks. Then judge your own street.||Três últimas checagens. Depois julgue a sua rua.',
+ items:[
+  {q:'One syllable: SMALL.',
+   o:['the smallest','the most small','the smaller'],a:0,
+   why:'Short word, so -est.'},
+  {q:'Four syllables: INTERESTING.',
+   o:['the interestingest','the most interesting','the more interesting'],a:1,
+   why:'Long word, so the most.'},
+  {q:'Irregular: BAD.',
+   o:['the baddest','the most bad','the worst'],a:2,
+   why:'Bad becomes worst. Nothing else works.'}],
+ prompt:'Now judge your street. Three sentences, three superlatives.',
+ promptPt:'Agora julgue a sua rua. Três frases, três superlativos.',
+ starters:['The biggest house is...','The oldest tree is...','The most beautiful garden is...'],
+ teacher:{sec:'4 min',do:'Let them answer the three, then go straight into the speaking. Do not stop in between.',
+  watch:'Question 2 is where most students slip.',
+  stuck:'Clap the syllables of each adjective first.',
+  strong:'Ask for six sentences instead of three.'},
+ journal:'final check'},
+
+/* 24 */{type:'clear',beat:'WIN',bg:'img/bg-clear.jpg',ch:'The End',
+ t:'LEVEL CLEARED',
+ lead:'the biggest · the best · the most beautiful',xp:200,
+ teacher:{sec:'1 min',do:'Close with high energy. Set the homework.',watch:'—',stuck:'—',strong:'—'}}
+];
+
+/* ============ RENDER ============ */
+const stage=document.getElementById('stage');
+function HEAD(eyebrow,title){
+  return `<div class="ch2">${eyebrow?`<span class="eyebrow">${eyebrow}</span>`:''}
+    <h2>${T(title)}</h2><span class="rule"></span></div>`;
+}
+function ORIGINALS(){
+  return `<div class="originals" data-wl-lock>
+    <div class="wl">
+      <span>WOLF LABS</span>
+    </div>
+    <div class="org"><i></i><b>Originals</b><i></i></div>
+  </div>`;
+}
+function LTR(i){return `<span class="ltr">${'ABCD'[i]||'•'}</span>`;}
+
+function render(){
+  const s=L[S.i];
+  let h='';
+
+  if(s.type==='protocol'){
+    h=`<div class="card mid" style="max-width:820px;text-align:left">
+      ${HEAD('Teacher Protocol','The Judge')}
+      <div class="jn"><b>Story</b>The student is the judge at a small town fair. Four ribbons to award before sunset: the biggest pumpkin, the fastest runner, the best cake, the most beautiful flower.</div>
+      <div class="jn"><b>Target language</b>Superlatives only — <b style="display:inline;color:var(--text);font-family:var(--body);font-size:1em;letter-spacing:0;text-transform:none">-est</b> for short words, <b style="display:inline;color:var(--text);font-family:var(--body);font-size:1em;letter-spacing:0;text-transform:none">the most</b> for long words, and the irregulars <b style="display:inline;color:var(--text);font-family:var(--body);font-size:1em;letter-spacing:0;text-transform:none">the best / the worst</b>. Comparatives are not taught here.</div>
+      <div class="jn"><b>Any A1 student</b>The story works for anyone. The final chapter turns to the student's own home and street.</div>
+      <div class="jn"><b>Shape</b>About one hour · 26 scenes · ~45 min of student talking time.</div>
+      <div class="jn"><b>Short on time?</b>Skip scenes 8 and 20 — they are reinforcement. The story still holds. The arrow is never locked, so you can move at any pace.</div>
+      <div class="jn"><b>Tools</b>Underlined words open a glossary. The language button at the top shows Portuguese, only when you want it.</div>
+      <button class="btn" style="margin-top:20px" onclick="go(1)">Open the fair</button></div>`;
+  }
+
+  else if(s.type==='open'){
+    h=`<div class="card" style="max-width:760px;text-align:center;padding:44px 46px 40px">
+      ${s.i===1?ORIGINALS():''}
+      <span class="kick">${s.kick}</span>
+      <h1 style="margin-top:6px">${T(s.t)}</h1>
+      <span class="rule" style="display:block;margin:14px auto 22px;width:64px;height:1px;
+        background:linear-gradient(90deg,transparent,var(--accent),transparent)"></span>
+      <p class="story">${TB(s.story)}</p>
+      ${s.lead?`<p class="lead">${TB(s.lead)}</p>`:''}
+      <div style="margin-top:26px"><button class="btn" onclick="go(${S.i+1})">${s.cta}</button></div></div>`;
+  }
+
+  else if(s.type==='clue'){
+    h=`<div class="card" style="max-width:700px;text-align:center;padding:42px 44px 36px">
+      ${s.shot?`<div class="clueshot" style="background-image:url('${s.shot}')"></div>`:
+        `<svg class="ic" style="width:56px;height:56px;color:var(--accent);margin:0 auto 4px" viewBox="0 0 24 24">
+        <path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9Z"/></svg>`}
+      <h1 style="font-size:clamp(1.8rem,4.4vw,3rem)">${T(s.t)}</h1>
+      <span style="display:block;margin:12px auto 20px;width:58px;height:1px;
+        background:linear-gradient(90deg,transparent,var(--accent),transparent)"></span>
+      <p class="story">${TB(s.story)}</p>
+      <p class="lead">${TB(s.lead)}</p>
+      <div class="xp" style="margin:6px auto 0;font-size:1.05rem;display:inline-flex">+${s.xp} XP</div>
+      <div style="margin-top:22px"><button class="btn" onclick="go(${S.i+1})">Continue</button></div></div>`;
+  }
+
+  else if(s.type==='grammar'){
+    h=`<div class="card">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="gram">`+
+      s.cards.map(c=>{
+        const [n,d]=c.m.split(' · ');
+        return `<div class="gc">
+          ${c.img?`<div style="width:100%;aspect-ratio:4/3;border-radius:13px;margin-bottom:14px;
+             background:#161d13 url('${c.img}') center/cover no-repeat;
+             box-shadow:0 8px 22px rgba(0,0,0,.45)"></div>`:''}
+          <div class="w">${c.w}</div>
+          <div class="m"><em>${n}</em><br>${d}</div>
+          <div style="margin-top:11px"><span style="font-family:var(--mono);font-size:.78rem;color:var(--accent2)">${c.s}</span></div></div>`;
+      }).join('')+
+      `</div><div style="text-align:center;margin-top:22px">
+        <button class="btn ghost" onclick="go(${S.i+1})">Next</button></div></div>`;
+  }
+
+  else if(s.type==='quad'){
+    h=`<div class="card narrow">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="quad">
+        <div></div><div class="qh">One</div><div class="qh">Many</div>
+        <div class="qs">Near</div><div class="qc" data-a="this"></div><div class="qc" data-a="these"></div>
+        <div class="qs">Far</div><div class="qc" data-a="that"></div><div class="qc" data-a="those"></div>
+      </div>
+      <div class="chips">`+['these','that','those','this'].map(w=>
+        `<span class="chip" data-w="${w}">${w}</span>`).join('')+`</div>
+      <div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='build'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.4px;color:var(--accent2);
+        text-transform:uppercase;margin-bottom:6px" id="bn">Sentence 1 of ${s.sents.length}</div>
+      <div class="slot" id="slot"><span class="ph">tap the words in order</span></div>
+      <div class="chips" id="bank"></div>
+      <div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='wheel'){
+    const n=s.slices.length, seg=360/n;
+    const grad=s.slices.map((_,k)=>
+      `${k%2?'#e0913a':'#f2b463'} ${k*seg}deg ${(k+1)*seg}deg`).join(',');
+    h=`<div class="card mid" style="text-align:center">${HEAD(s.ch,s.t)}
+      <p class="lead">${TB(s.lead)}</p>
+      <div class="wheelbox">
+        <div class="pin"></div>
+        <div class="wheel" id="wh" style="background:conic-gradient(${grad})">`+
+        s.slices.map((_,k)=>
+          `<div class="seg" style="transform:rotate(${k*seg+seg/2}deg)"><span class="lbl">${k+1}</span></div>`
+        ).join('')+
+        s.slices.map((_,k)=>`<div class="spoke" style="transform:rotate(${k*seg}deg)"></div>`).join('')+
+        `</div>
+        <div class="hub" id="hub">Spin</div>
+      </div>
+      <div class="qcard" id="qc"></div>
+      <div class="fb" id="fb"></div></div>`;
+  }
+
+  else if(s.type==='predict'){
+    h=`<div class="card narrow">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      ${s.ask?`<div class="speak" style="margin:0 0 22px"><h3>${G(s.ask)}</h3>
+        ${s.askPt?`<div class="ptb">${s.askPt}</div>`:''}
+        ${s.starters?`<div class="starters">`+s.starters.map(x=>`<span class="st">${x}</span>`).join('')+`</div>`:''}
+      </div>`:''}
+      <div class="pred">
+        <div class="pnum"><span id="pv">${s.mid}</span><small>${s.unit}</small></div>
+        <input type="range" class="prange" id="pr" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.mid}">
+        <div class="pends"><span>${s.min} ${s.unit}</span><span>${s.max} ${s.unit}</span></div>
+        <button class="btn" id="lock" style="margin-top:20px">Lock my guess</button>
+        <div class="ptruth" id="pt">
+          <div class="pbar2">
+            <div class="pmark you" id="mYou"><span>you</span></div>
+            <div class="pmark real" id="mReal"><span>real</span></div>
+          </div>
+          <p class="pfact">${G(s.fact)}</p>
+        </div>
+      </div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='stance'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="stk">`+
+      s.items.map((it,k)=>`<div class="stmt" data-k="${k}">
+        <div class="txt">${G(it.t)}</div>
+        <div class="track3">
+          <div class="pos" data-p="A">I agree</div>
+          <div class="pos" data-p="P">In part</div>
+          <div class="pos" data-p="D">I disagree</div>
+        </div>
+        <div class="why">
+          <div class="lbl">now say why</div>
+          <div class="starters">`+it.s.map(x=>`<span class="st">${x}</span>`).join('')+`</div>
+        </div></div>`).join('')+
+      `</div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='forge'){
+    h=`<div class="card narrow">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="forge">
+        <div class="fbase" id="fn">Word 1 of ${s.words.length}</div>
+        <div class="fword" id="fw"></div>
+        <div class="frules" id="fr"></div>
+        <div class="fdone" id="fd">
+          <svg class="ic" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+          say it out loud</div>
+      </div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='recordbook'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="book">
+        <div class="bkh">The Judge's Record Book · <span id="bkn">0</span> of ${s.slots.length}</div>
+        <div class="slots">`+
+        s.slots.map((x,k)=>`<div class="slot2" data-k="${k}">
+          <span class="rib"></span><span class="cat">${x.cat}</span></div>`).join('')+
+        `</div>
+      </div>
+      <div class="bkq" id="bkq"></div>
+      <div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='oddone'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="odd">
+        <div class="oround" id="orn">Round 1 of ${s.rounds.length}</div>
+        <div id="ol"></div>
+        <div class="ofix" id="ofx"></div>
+      </div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='podium'){
+    const PH={pumpkin:'<circle cx="12" cy="14" r="7"/><path d="M12 7V4M9.5 5.5C10.5 4 13.5 4 14.5 5.5"/><path d="M9 9c-1 3-1 7 0 10M15 9c1 3 1 7 0 10"/>',
+              flower:'<circle cx="12" cy="9" r="2.6"/><path d="M12 6.4C12 4 10 3 9 4.5s.6 3.4 3 3.4M12 6.4C12 4 14 3 15 4.5s-.6 3.4-3 3.4M9.4 9C7 9 6 11 7.5 12s3.4-.6 3.4-3M14.6 9C17 9 18 11 16.5 12s-3.4-.6-3.4-3"/><path d="M12 11.6V21"/>',
+              run:'<circle cx="14" cy="5" r="2"/><path d="M12 8l-3 4 3 3-1 6M12 12l4 2 2-3"/><path d="M9 12L5 14"/>',
+              cake:'<path d="M4 20h16v-7H4zM4 13c0-2 3.6-3 8-3s8 1 8 3"/><path d="M12 10V7M9 10V8M15 10V8"/>'};
+    h=`<div class="card">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="podwrap">
+        <div class="podium">
+          <div class="pod" data-r="2"><span class="rank">2</span><span class="slot"></span></div>
+          <div class="pod" data-r="1"><span class="rank">1</span><span class="slot"></span></div>
+          <div class="pod" data-r="3"><span class="rank">3</span><span class="slot"></span></div>
+        </div>
+        <div class="runners">`+
+        s.runners.map((r,k)=>`<div class="runner" data-k="${k}">
+          <div class="im" ${r.img?`style="background-image:url('${r.img}')"`:''}>
+            ${r.img?'':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${PH[r.ic]||''}</svg>`}
+          </div><div class="nm">${r.n}</div><div class="val">${r.v} ${s.unit}</div></div>`).join('')+
+        `</div>
+      </div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='scale'){
+    const max=Math.max(...s.runners.map(r=>r.v));
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="scale">`+
+      s.runners.map((r,k)=>`<div class="srow" data-k="${k}">
+        <span class="nm">${r.n}</span>
+        <div class="strack"><div class="sfill" data-w="${Math.round(100*r.v/max)}"></div></div>
+        <span class="num">${r.v} ${s.unit}</span></div>`).join('')+
+      `</div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='video'){
+    h=`<div class="card">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?start=${s.start}&end=${s.end}&rel=0&modestbranding=1"
+        title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn ghost" onclick="go(${S.i+1})">Next</button></div></div>`;
+  }
+
+  else if(s.type==='search'){
+    h=`<div class="card tight">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="room" style="background-image:url('${s.img}')">`+
+      s.objs.map((o,k)=>{
+        const hp=o.h*16/8.93;                    // altura da caixa em % da sala
+        const lo=(o.y+hp/2)>88;                  // encostaria na borda de baixo
+        return `<div class="hs ${o.d}${lo?' lo':''}" data-k="${k}"
+        style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${hp}%">
+        <span class="tag">${o.n}</span>
+        <span class="chk"><svg class="ic" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></div>`;
+      }).join('')+
+      `<div class="tagline">${s.mode==='explore'?'Big = near you · Small = far away':'Click an object → choose the word'}</div></div>
+      <div class="fb" id="fb" style="text-align:center"></div><div id="pick"></div></div>`;
+  }
+
+  else if(s.type==='quiz'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="opts">`+s.opts.map((o,k)=>`<div class="opt" data-k="${k}">${LTR(k)}${o.l}</div>`).join('')+
+      `</div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='count'){
+    const mark=w=>w.replace(/(\w+)s\b/,'$1<span class="s">s</span>');
+    h=`<div class="card narrow">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="rule2">
+        <div class="rside"><div class="lb">one</div><div class="wd">this shoe</div></div>
+        <div class="rarrow"><small>add s</small>
+          <svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          <small>twice</small></div>
+        <div class="rside"><div class="lb">many</div>
+          <div class="wd">the<span class="s">s</span>e shoe<span class="s">s</span></div></div>
+      </div>`+
+      s.rows.map(r=>`<div class="pair"><span class="sg">${r.sg}</span>
+        <svg class="ic" style="color:var(--accent2);width:17px;height:17px" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        <span class="pl">${mark(r.pl)}</span></div>`).join('')+
+      `<div style="text-align:center;margin-top:22px">
+        <button class="btn ghost" onclick="go(${S.i+1})">Next</button></div></div>`;
+  }
+
+  else if(s.type==='speak'||s.type==='arena'){
+    const arena=s.type==='arena';
+    const ph={
+      pumpkin:'<circle cx="12" cy="14" r="7"/><path d="M12 7V4M9.5 5.5C10.5 4 13.5 4 14.5 5.5"/><path d="M9 9c-1 3-1 7 0 10M15 9c1 3 1 7 0 10"/>',
+      run:'<circle cx="14" cy="5" r="2"/><path d="M12 8l-3 4 3 3-1 6M12 12l4 2 2-3"/><path d="M9 12L5 14"/>',
+      cake:'<path d="M4 20h16v-7H4zM4 13c0-2 3.6-3 8-3s8 1 8 3"/><path d="M12 10V7M9 10V8M15 10V8"/>',
+      flower:'<circle cx="12" cy="9" r="2.6"/><path d="M12 6.4C12 4 10 3 9 4.5s.6 3.4 3 3.4M12 6.4C12 4 14 3 15 4.5s-.6 3.4-3 3.4M9.4 9C7 9 6 11 7.5 12s3.4-.6 3.4-3M14.6 9C17 9 18 11 16.5 12s-3.4-.6-3.4-3"/><path d="M12 11.6V21"/>'};
+    const ICO=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${ph[k]||''}</svg>`;
+    h=`<div class="card">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="speak">
+        <h3><svg class="ic" style="color:var(--accent2)" viewBox="0 0 24 24"><path d="M8 10h8M8 14h5"/><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 13 4a8 8 0 0 1 8 8Z"/></svg>
+          ${G(s.prompt)}</h3>
+        ${s.promptPt?`<div class="ptb">${s.promptPt}</div>`:''}`+
+      (s.picks?`<div class="picks">`+s.picks.map((p,k)=>
+        `<div class="pick" data-k="${k}">
+           <div class="im" data-bg="${p.img||''}">${ICO(p.ic)}</div>
+           <div class="lb">${p.l}</div></div>`).join('')+`</div>`:'')+
+      (arena||s.picks?'':`<div style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.4px;
+          color:var(--dim);text-transform:uppercase;margin-top:18px">say it like this</div>
+        <div class="starters">`+s.starters.map(x=>`<span class="st">${x}</span>`).join('')+`</div>`)+
+      (s.picks?`<div style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.4px;
+          color:var(--dim);text-transform:uppercase;margin-top:18px">say it like this</div>
+        <div class="starters">`+s.starters.map(x=>`<span class="st">${x}</span>`).join('')+`</div>`:'')+
+      `<div class="timer">
+        <span class="lbl">Talk time</span>
+        <div class="tbar"><div class="tfill" id="tf"></div></div>
+        <div class="tnum" id="tnum">${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,'0')}</div>
+        <button class="tstart" id="go">Start</button></div>
+      </div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='rapid'){
+    h=`<div class="card narrow" style="text-align:center">${HEAD(s.ch,s.t)}
+        <p class="lead">${TB(s.lead)}</p>
+        <div id="rw" style="font-family:var(--disp);font-size:2.5rem;color:var(--accent);min-height:84px;
+          display:flex;align-items:center;justify-content:center;
+          border-top:1px solid rgba(232,185,63,.14);border-bottom:1px solid rgba(232,185,63,.14);
+          margin:6px 0 18px;padding:14px 0">Ready?</div>
+        <div class="tbar" style="margin-bottom:20px"><div class="tfill" id="tf"></div></div>
+        <button class="btn" id="go">Start</button>
+        <div class="fb" id="fb"></div></div>`;
+  }
+
+  else if(s.type==='chat'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div id="chat"></div><div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='find'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>`+
+      s.places.map((p,k)=>`<div class="opt row" data-k="${k}" style="margin-bottom:11px">
+        ${LTR(k)}${G(p.l)}</div>`).join('')+
+      `<div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='review'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div id="rv"></div>
+      <div id="rspeak" style="display:none">
+        <div class="speak" style="margin-top:22px"><h3>${G(s.prompt)}</h3>
+          <div class="ptb">${s.promptPt}</div>
+          <div style="font-family:var(--mono);font-size:.62rem;letter-spacing:1.4px;color:var(--dim);
+            text-transform:uppercase;margin-top:18px">say it like this</div>
+          <div class="starters">`+s.starters.map(x=>`<span class="st">${x}</span>`).join('')+`</div>
+        </div></div>
+      <div class="fb" id="fb" style="text-align:center"></div></div>`;
+  }
+
+  else if(s.type==='mission'){
+    h=`<div class="card mid">${HEAD(s.ch,s.t)}
+      <p class="lead" style="text-align:center">${TB(s.lead)}</p>
+      <div class="speak" style="margin-top:6px"><h3>${G(s.prompt)}</h3>
+      <div class="ptb">${s.promptPt}</div>
+      <div class="starters">`+s.starters.map(r=>`<span class="st">${r}</span>`).join('')+`</div></div>
+      <div style="text-align:center;margin-top:22px">
+        <button class="btn" onclick="go(${S.i+1})">I accept the mission</button></div></div>`;
+  }
+
+  else if(s.type==='clear'){
+    h=`<div class="card" style="max-width:620px;text-align:center;padding:46px 44px">
+      <svg class="ic" style="width:64px;height:64px;color:var(--accent);margin:0 auto 10px" viewBox="0 0 24 24">
+        <path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/><path d="M10 14h4v6h-4zM8 20h8"/></svg>
+      <h1 style="font-size:clamp(1.9rem,4.8vw,3.2rem)">${s.t}</h1>
+      <span style="display:block;margin:14px auto 18px;width:70px;height:1px;
+        background:linear-gradient(90deg,transparent,var(--accent),transparent)"></span>
+      <p style="font-family:var(--mono);color:var(--accent);letter-spacing:1.7px;font-size:1rem">${s.lead}</p>
+      <div class="xp" style="margin:22px auto 0;font-size:1.1rem;display:inline-flex">TOTAL ${S.xp+s.xp} XP</div>
+      <div style="margin-top:32px;padding-top:26px;border-top:1px solid rgba(232,185,63,.14)">
+        ${ORIGINALS()}</div></div>`;
+  }
+
+  stage.innerHTML='<div class="scene">'+h+'</div>';
+  wire(s); ui();
+}
+
+/* ============ WIRING ============ */
+function wire(s){
+  const fb=document.getElementById('fb');
+
+  if(s.type==='review'){
+    const box=document.getElementById('rv');let k=0;
+    const step=()=>{
+      if(k>=s.items.length){
+        AU.unlock();addXP(60);burst('READY');
+        document.getElementById('rspeak').style.display='block';
+        document.querySelectorAll('.st').forEach(x=>x.onclick=()=>x.classList.toggle('on'));
+        S.journal.push({k:'final check',v:'Passed the three-question review.'});
+        fb.className='fb ok';fb.textContent='Now speak. Four sentences.';
+        return;}
+      const it=s.items[k];
+      const d=document.createElement('div');
+      d.className='card tight';d.style.cssText='margin-bottom:14px;text-align:left';
+      d.innerHTML=`<div style="font-family:var(--mono);font-size:.62rem;letter-spacing:1.9px;
+        color:var(--accent2);text-transform:uppercase;margin-bottom:9px">Check ${k+1} of ${s.items.length}</div>
+        <p style="font-size:1.1rem;margin-bottom:14px">${it.q}</p><div class="opts"></div>`;
+      const g=d.querySelector('.opts');
+      it.o.forEach((txt,idx)=>{
+        const b=document.createElement('div');
+        b.className='opt row';b.innerHTML=LTR(idx)+txt;
+        b.onclick=()=>{
+          if(idx===it.a){b.classList.add('right');AU.correct();hit();addXP(25);
+            g.querySelectorAll('.opt').forEach(x=>x.classList.add('dead'));
+            fb.className='fb ok';fb.textContent=it.why;
+            k++;setTimeout(step,1100);}
+          else{b.classList.add('wrong');AU.wrong();miss();
+            fb.className='fb no';fb.textContent='Not that one. How many? How far?';}
+        };g.appendChild(b);
+      });
+      box.appendChild(d);
+    };step();
+  }
+
+  if(s.type==='quad'){
+    let pick=null;
+    const chips=[...document.querySelectorAll('.chip')],cells=[...document.querySelectorAll('.qc')];
+    chips.forEach(c=>c.onclick=()=>{
+      chips.forEach(x=>x.classList.remove('on'));c.classList.add('on');pick=c;AU.click();
+      cells.forEach(x=>{if(!x.classList.contains('ok'))x.classList.add('aim')});
+    });
+    cells.forEach(cell=>cell.onclick=()=>{
+      if(!pick||cell.classList.contains('ok')){
+        if(!pick){fb.className='fb no';fb.textContent='Choose a word first.';}
+        return;}
+      if(cell.dataset.a===pick.dataset.w){
+        cell.textContent=pick.dataset.w;cell.classList.add('ok');cell.classList.remove('aim');
+        pick.classList.add('used');pick.classList.remove('on');pick=null;
+        cells.forEach(x=>x.classList.remove('aim'));
+        AU.correct();hit();addXP(20);
+        fb.className='fb ok';fb.textContent='Now say it out loud.';
+        if(cells.every(x=>x.classList.contains('ok'))){
+          burst('THE GRID');addXP(60);
+          S.journal.push({k:'the grid',v:'Built the full near/far, one/many grid.'});}
+      } else {
+        cell.classList.add('bad');setTimeout(()=>cell.classList.remove('bad'),450);
+        AU.wrong();miss();fb.className='fb no';
+        fb.textContent=/^(this|these)$/.test(pick.dataset.w)?'That one is NEAR you.':'That one is FAR from you.';
+      }
+    });
+  }
+
+  if(s.type==='build'){
+    let i=0;
+    const slot=document.getElementById('slot'),bank=document.getElementById('bank'),
+          num=document.getElementById('bn');
+    const load=()=>{
+      if(i>=s.sents.length){
+        burst('WELL SAID');addXP(60);
+        S.journal.push({k:'living room',v:s.sents.length+' sentences built and spoken.'});
+        slot.innerHTML='<span class="ph">done</span>';bank.innerHTML='';num.textContent='complete';return;}
+      const st=s.sents[i];
+      num.textContent=`Sentence ${i+1} of ${s.sents.length}`;
+      slot.className='slot';slot.innerHTML='<span class="ph">tap the words in order</span>';
+      const mix=[...st.words].sort(()=>Math.random()-.5);
+      bank.innerHTML=mix.map((w,k)=>`<span class="word" data-w="${w}" data-k="${k}">${w}</span>`).join('');
+      let built=[];
+      bank.querySelectorAll('.word').forEach(b=>b.onclick=()=>{
+        b.classList.add('used');built.push(b.dataset.w);AU.click();
+        slot.innerHTML=built.map(w=>`<span class="word placed">${w}</span>`).join('');
+        if(built.length===st.words.length){
+          if(built.join(' ')===st.words.join(' ')){
+            slot.classList.add('ok');AU.correct();hit();addXP(25);
+            fb.className='fb ok';fb.innerHTML=`"${st.say}" — say it out loud.`;
+            i++;setTimeout(load,1500);
+          } else {
+            slot.classList.add('bad');AU.wrong();miss();
+            fb.className='fb no';fb.textContent='Not quite. Try the order again.';
+            setTimeout(()=>{built=[];slot.className='slot';
+              slot.innerHTML='<span class="ph">tap the words in order</span>';
+              bank.querySelectorAll('.word').forEach(x=>x.classList.remove('used'));},900);
+          }
+        }
+      });
+    };
+    load();
+  }
+
+  if(s.type==='wheel'){
+    const wh=document.getElementById('wh'),hub=document.getElementById('hub'),qc=document.getElementById('qc');
+    const n=s.slices.length,seg=360/n;
+    let turns=0,spun=0;
+    hub.onclick=()=>{
+      hub.classList.add('spin');hub.textContent='...';qc.classList.remove('on');
+      const k=Math.floor(Math.random()*n);
+      turns+=5+Math.floor(Math.random()*3);
+      const deg=turns*360-(k*seg+seg/2);
+      wh.style.transform=`rotate(${deg}deg)`;
+      setTimeout(()=>{
+        const sl=s.slices[k];
+        qc.innerHTML=`<div class="speak" style="margin-top:0">
+          <h3>${sl.q}</h3>
+          <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.4px;color:var(--dim);
+            text-transform:uppercase;margin-top:14px">say it like this</div>
+          <div class="starters"><span class="st">${sl.s}</span></div></div>`;
+        qc.classList.add('on');
+        qc.querySelector('.st').onclick=function(){this.classList.toggle('on')};
+        AU.unlock();spun++;addXP(25);
+        hub.classList.remove('spin');hub.textContent='Spin again';
+        fb.className='fb ok';fb.textContent=spun+(spun===1?' question answered.':' questions answered.');
+        if(spun===5){burst('FIVE SPINS');addXP(60);
+          S.journal.push({k:'the wheel',v:'Answered 5 personal questions with demonstratives.'});}
+      },4500);
+    };
+  }
+
+  if(s.type==='predict'){
+    const pr=document.getElementById('pr'),pv=document.getElementById('pv'),
+          lock=document.getElementById('lock'),pt=document.getElementById('pt');
+    pr.oninput=()=>pv.textContent=pr.value;
+    lock.onclick=()=>{
+      const guess=+pr.value, real=s.real, span=s.max-s.min;
+      pr.disabled=true;lock.disabled=true;lock.textContent='Locked';
+      AU.unlock();addXP(30);
+      pt.classList.add('on');
+      setTimeout(()=>{
+        document.getElementById('mYou').style.left=(100*(guess-s.min)/span)+'%';
+        document.getElementById('mReal').style.left=(100*(real-s.min)/span)+'%';
+      },80);
+      const off=Math.abs(guess-real);
+      fb.className='fb ok';
+      fb.textContent=off<=s.close? 'Very close! Now say the sentence out loud.'
+                                 : `You were ${off} ${s.unit} away. Say the real one out loud.`;
+      S.journal.push({k:s.journal,v:`Guessed ${guess} ${s.unit} · real answer ${real} ${s.unit}.`});
+    };
+  }
+
+  if(s.type==='stance'){
+    let done=0;
+    document.querySelectorAll('.stmt').forEach(st=>{
+      st.querySelectorAll('.pos').forEach(b=>b.onclick=()=>{
+        const first=!st.classList.contains('done');
+        st.querySelectorAll('.pos').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on');st.classList.add('done');AU.click();
+        st.querySelectorAll('.st').forEach(x=>x.onclick=function(){this.classList.toggle('on')});
+        if(first){
+          done++;addXP(20);
+          fb.className='fb ok';
+          fb.textContent=done<s.items.length? 'No right answer here. Say why.'
+                                            : 'Three positions taken. Defend them all.';
+          if(done===s.items.length){burst('YOUR CALL');addXP(50);
+            S.journal.push({k:s.journal,v:'Took a position on '+done+' judging statements.'});}
+        }
+      });
+    });
+  }
+
+  if(s.type==='forge'){
+    let i=0;
+    const fw=document.getElementById('fw'),fr=document.getElementById('fr'),
+          fn=document.getElementById('fn'),fd=document.getElementById('fd');
+    const load=()=>{
+      if(i>=s.words.length){
+        burst('FORGED');addXP(60);
+        S.journal.push({k:s.journal,v:'Built '+s.words.length+' superlatives with the spelling rules.'});
+        fw.textContent='done';fr.innerHTML='';fn.textContent='complete';fd.classList.remove('on');return;}
+      const w=s.words[i];
+      fn.textContent=`Word ${i+1} of ${s.words.length}`;
+      fw.textContent=w.base;fd.classList.remove('on');
+      fr.innerHTML=s.rules.map((r,k)=>
+        `<div class="frule" data-k="${k}"><small>${r.tag}</small>${r.label}</div>`).join('');
+      fr.querySelectorAll('.frule').forEach(b=>b.onclick=()=>{
+        const k=+b.dataset.k;
+        if(k===w.rule){
+          b.classList.add('ok');AU.correct();hit();addXP(25);
+          fr.querySelectorAll('.frule').forEach(x=>{if(x!==b)x.classList.add('dead')});
+          fw.innerHTML=w.show;fd.classList.add('on');
+          fb.className='fb ok';fb.textContent=w.why;
+          i++;setTimeout(load,1700);
+        } else {
+          b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),450);
+          AU.wrong();miss();fb.className='fb no';fb.textContent='Not that rule. Look at the last letters.';
+        }
+      });
+    };
+    load();
+  }
+
+  if(s.type==='recordbook'){
+    let filled=0;
+    const box=document.getElementById('bkq'),num=document.getElementById('bkn');
+    document.querySelectorAll('.slot2').forEach(sl=>sl.onclick=()=>{
+      if(sl.classList.contains('done'))return;
+      const k=+sl.dataset.k,it=s.slots[k];
+      document.querySelectorAll('.slot2').forEach(x=>x.classList.remove('open'));
+      sl.classList.add('open');AU.click();
+      box.classList.remove('on');
+      setTimeout(()=>{
+        box.innerHTML=`<div class="speak" style="margin-top:0">
+          <h3><svg class="ic" style="color:var(--accent2)" viewBox="0 0 24 24"><path d="M8 10h8M8 14h5"/><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 13 4a8 8 0 0 1 8 8Z"/></svg>
+            ${it.q}</h3>
+          <div style="font-family:var(--mono);font-size:.62rem;letter-spacing:1.8px;color:var(--dim);
+            text-transform:uppercase;margin-top:14px">say it like this</div>
+          <div class="starters"><span class="st">${it.s}</span></div>
+          <button class="btn" style="margin-top:16px;padding:10px 22px;font-size:.9rem" id="award">
+            Award the ribbon</button></div>`;
+        box.classList.add('on');
+        box.querySelector('.st').onclick=function(){this.classList.toggle('on')};
+        box.querySelector('#award').onclick=()=>{
+          sl.classList.remove('open');sl.classList.add('done');
+          filled++;num.textContent=filled;AU.unlock();addXP(25);
+          box.classList.remove('on');
+          fb.className='fb ok';fb.textContent=filled+(filled===1?' ribbon awarded.':' ribbons awarded.');
+          if(filled===s.slots.length){burst('BOOK COMPLETE');addXP(70);
+            S.journal.push({k:s.journal,v:'Filled the record book with '+filled+' personal superlatives.'});}
+        };
+      },160);
+    });
+  }
+
+  if(s.type==='oddone'){
+    let r=0;
+    const ol=document.getElementById('ol'),orn=document.getElementById('orn'),ofx=document.getElementById('ofx');
+    const load=()=>{
+      if(r>=s.rounds.length){
+        burst('SHARP EYE');addXP(70);
+        S.journal.push({k:s.journal,v:'Spotted '+s.rounds.length+' wrong superlatives.'});
+        ol.innerHTML='';orn.textContent='complete';ofx.classList.remove('on');return;}
+      const rd=s.rounds[r];
+      orn.textContent=`Round ${r+1} of ${s.rounds.length}`;
+      ofx.classList.remove('on');
+      ol.innerHTML=rd.lines.map((t,k)=>`<div class="oline" data-k="${k}">${t}</div>`).join('');
+      ol.querySelectorAll('.oline').forEach(b=>b.onclick=()=>{
+        if(+b.dataset.k===rd.bad){
+          b.classList.add('hit');AU.correct();hit();addXP(25);
+          ol.querySelectorAll('.oline').forEach(x=>{if(x!==b)x.classList.add('safe')});
+          ofx.textContent='It should be: '+rd.fix;ofx.classList.add('on');
+          fb.className='fb ok';fb.textContent='Now say the correct sentence out loud.';
+          r++;setTimeout(load,1900);
+        } else {
+          b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),450);
+          AU.wrong();miss();fb.className='fb no';fb.textContent='That one is correct. Keep looking.';
+        }
+      });
+    };
+    load();
+  }
+
+  if(s.type==='podium'){
+    let pick=null,placed=0;
+    const runs=[...document.querySelectorAll('.runner')],pods=[...document.querySelectorAll('.pod')];
+    const order=[...s.runners].map((r,k)=>({k,v:r.v})).sort((a,b)=>b.v-a.v);  // maior primeiro
+    runs.forEach(r=>r.onclick=()=>{
+      runs.forEach(x=>x.classList.remove('on'));r.classList.add('on');pick=r;AU.click();
+      pods.forEach(x=>{if(!x.classList.contains('ok'))x.classList.add('aim')});
+    });
+    pods.forEach(pod=>pod.onclick=()=>{
+      if(!pick||pod.classList.contains('ok')){
+        if(!pick){fb.className='fb no';fb.textContent='Choose a competitor first.';}
+        return;}
+      const rank=+pod.dataset.r, want=order[rank-1].k, got=+pick.dataset.k;
+      if(want===got){
+        pod.querySelector('.slot').textContent=s.runners[got].n;
+        pod.classList.add('ok');pod.classList.remove('aim');
+        pick.classList.add('used');pick.classList.remove('on');pick=null;placed++;
+        pods.forEach(x=>x.classList.remove('aim'));
+        AU.correct();hit();addXP(20);
+        fb.className='fb ok';
+        fb.textContent=rank===1?`"${s.runners[got].n} has ${s.sup}." Say it out loud.`:'Good. Next one.';
+        if(placed===3){
+          document.querySelector('.pod[data-r="1"]').classList.add('crown');
+          setTimeout(()=>{burst('PODIUM SET');addXP(50);
+            S.journal.push({k:s.journal,v:'Ranked three competitors and named '+s.sup+'.'});},420);
+        }
+      } else {
+        pod.classList.add('bad');setTimeout(()=>pod.classList.remove('bad'),450);
+        AU.wrong();miss();fb.className='fb no';
+        fb.textContent=rank===1?'Look at the numbers again. Gold is '+s.sup+'.':'Not that step. Check the numbers.';
+      }
+    });
+  }
+
+  if(s.type==='scale'){
+    const rows=[...document.querySelectorAll('.srow')];
+    setTimeout(()=>document.querySelectorAll('.sfill').forEach(f=>f.style.width=f.dataset.w+'%'),120);
+    const vals=s.runners.map(r=>r.v);
+    const win=s.lower? vals.indexOf(Math.min(...vals)) : vals.indexOf(Math.max(...vals));
+    rows.forEach(row=>row.onclick=()=>{
+      const k=+row.dataset.k;
+      if(k===win){
+        row.classList.add('ok');AU.correct();hit();addXP(35);
+        rows.forEach(x=>{if(x!==row)x.classList.add('dead')});
+        fb.className='fb ok';
+        fb.textContent=`"${s.runners[k].n} is ${s.sup}." Say it out loud.`;
+        S.journal.push({k:s.journal,v:s.runners[k].n+' — '+s.sup+'.'});
+      } else {
+        row.classList.add('bad');setTimeout(()=>row.classList.remove('bad'),450);
+        AU.wrong();miss();fb.className='fb no';
+        fb.textContent=s.lower?'Fewer seconds means faster. Look again.':'Look at the bars again.';
+      }
+    });
+  }
+
+  if(s.type==='search'){
+    const spots=[...document.querySelectorAll('.hs')];
+    spots.forEach(o=>o.onclick=()=>{
+      const k=+o.dataset.k,ob=s.objs[k];AU.click();
+      spots.forEach(x=>x.classList.remove('sel'));o.classList.add('sel');
+      if(s.mode==='explore'){
+        fb.className='fb ok';
+        fb.textContent=(ob.d==='near'?'NEAR you':'FAR from you')+' · '+(ob.c==='sg'?'ONE thing':'MANY things');
+        addXP(5);return;
+      }
+      const right=(ob.d==='near'?(ob.c==='sg'?'this':'these'):(ob.c==='sg'?'that':'those'));
+      document.getElementById('pick').innerHTML=
+        `<div class="opts" style="max-width:620px">`+['this','that','these','those'].map(w=>
+        `<div class="opt" data-w="${w}" style="padding:15px">${w} ${ob.n}</div>`).join('')+`</div>`;
+      document.querySelectorAll('#pick .opt').forEach(b=>b.onclick=()=>{
+        if(b.dataset.w===right){
+          b.classList.add('right');AU.correct();hit();addXP(20);
+          fb.className='fb ok';fb.innerHTML=`"${right} ${ob.n}" — say it out loud.`;
+          o.classList.remove('sel');o.classList.add('solved');
+          setTimeout(()=>{document.getElementById('pick').innerHTML='';
+            if(spots.every(x=>x.classList.contains('solved'))){
+              burst('KITCHEN SEARCHED');addXP(50);
+              S.journal.push({k:'kitchen search',v:'Searched 6 objects using all four demonstratives.'});}
+          },900);
+        } else {b.classList.add('wrong');AU.wrong();miss();
+          fb.className='fb no';
+          fb.textContent=ob.d==='near'?'Look again — it is NEAR you.':'Look again — it is FAR from you.';}
+      });
+    });
+  }
+
+  if(s.type==='quiz'){
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const o=s.opts[+b.dataset.k];
+      if(o.ok){b.classList.add('right');AU.correct();hit();addXP(25);
+        fb.className='fb ok';fb.innerHTML=TB(s.good);
+        document.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('dead')});}
+      else{b.classList.add('wrong');AU.wrong();miss();fb.className='fb no';fb.innerHTML=TB(s.bad);}
+    });
+  }
+
+  if(s.type==='find'){
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const p=s.places[+b.dataset.k];
+      if(p.ok){b.classList.add('right');AU.unlock();hit();addXP(60);
+        fb.className='fb ok';fb.innerHTML=G(p.fb);
+        document.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('dead')});
+        setTimeout(()=>go(S.i+1),1800);}
+      else{b.classList.add('wrong','dead');AU.wrong();miss();
+        fb.className='fb no';fb.innerHTML=G(p.fb)+' Keep looking.';}
+    });
+  }
+
+  if(s.type==='speak'||s.type==='arena'){
+    const btn=document.getElementById('go'),tf=document.getElementById('tf'),tn=document.getElementById('tnum');
+    let t=s.sec,run=false;
+    const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+    document.querySelectorAll('.st').forEach(x=>x.onclick=()=>x.classList.toggle('on'));
+    document.querySelectorAll('.pick .im[data-bg]').forEach(d=>{
+      const src=d.dataset.bg; if(!src)return;
+      const t=new Image();
+      t.onload=()=>{d.style.backgroundImage=`url('${src}')`;d.innerHTML='';};
+      t.src=src;                                   // se falhar, o ícone continua
+    });
+    document.querySelectorAll('.pick').forEach(x=>x.onclick=()=>{
+      x.classList.toggle('on');AU.click();
+      const n=document.querySelectorAll('.pick.on').length;
+      if(n){fb.className='fb ok';fb.textContent='Now tell the teacher about it.';addXP(5);}
+      else fb.textContent='';
+    });
+    btn.onclick=()=>{
+      if(run)return;run=true;btn.classList.add('run');btn.textContent='Talking';
+      const id=setInterval(()=>{
+        t--;tn.textContent=fmt(Math.max(t,0));tf.style.width=(100*(s.sec-t)/s.sec)+'%';
+        if(t<=0){clearInterval(id);run=false;btn.classList.remove('run');btn.textContent='Again';
+          t=s.sec;AU.unlock();addXP(40);
+          fb.className='fb ok';fb.textContent='+40 XP · '+Math.round(s.sec/60*10)/10+' minutes of English.';
+          if(s.journal)S.journal.push({k:s.journal,v:(s.prompt||'').replace(/~/g,'')+' ('+fmt(s.sec)+')'});}
+      },1000);
+    };
+  }
+
+  if(s.type==='rapid'){
+    const btn=document.getElementById('go'),rw=document.getElementById('rw'),tf=document.getElementById('tf');
+    let k=0;
+    btn.onclick=()=>{
+      btn.disabled=true;btn.textContent='GO';
+      const step=()=>{
+        if(k>=s.items.length){rw.textContent='DONE';burst('RAPID FIRE');addXP(80);
+          S.journal.push({k:'rapid fire',v:'6 sentences under time pressure.'});return;}
+        rw.textContent=s.items[k];AU.click();k++;
+        tf.style.transition='none';tf.style.width='0%';
+        setTimeout(()=>{tf.style.transition='width 10s linear';tf.style.width='100%'},40);
+        setTimeout(step,10000);
+      };step();
+    };
+  }
+
+  if(s.type==='chat'){
+    const box=document.getElementById('chat');let k=0;
+    const step=()=>{
+      if(k>=s.steps.length){AU.unlock();addXP(60);
+        fb.className='fb ok';fb.textContent='Three correct choices. Well handled.';return;}
+      const st=s.steps[k];
+      const d=document.createElement('div');
+      d.className='card tight';d.style.cssText='margin-bottom:14px;text-align:left';
+      d.innerHTML=`<div style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.9px;
+        color:var(--accent2);text-transform:uppercase;margin-bottom:8px">Step ${k+1} of ${s.steps.length}</div>
+        <p style="font-size:1.06rem;margin-bottom:14px">${st.q}</p><div class="opts"></div>`;
+      const g=d.querySelector('.opts');
+      st.opts.forEach(o=>{
+        const b=document.createElement('div');
+        b.className='opt row';b.style.cssText='padding:15px 18px;font-size:.98rem';
+        b.innerHTML=LTR(st.opts.indexOf(o))+o.l;
+        b.onclick=()=>{
+          if(o.ok){b.classList.add('right');AU.correct();hit();addXP(20);
+            g.querySelectorAll('.opt').forEach(x=>x.classList.add('dead'));
+            k++;setTimeout(step,700);}
+          else{b.classList.add('wrong');AU.wrong();miss();}
+        };g.appendChild(b);
+      });
+      box.appendChild(d);
+    };step();
+  }
+
+  if(s.type==='clear'){burst('LEVEL CLEARED');addXP(s.xp);}
+  if(s.type==='clue'){AU.unlock();addXP(s.xp);}
+}
+
+/* ============ FUNDO ============ */
+const shot=document.getElementById('shot');
+const FEATURE=['open','clue','clear','journal','protocol'];
+let curBg=null;
+function setBg(src,type){
+  const feat=FEATURE.includes(type);
+  shot.classList.toggle('feature',feat);shot.classList.toggle('ambient',!feat);
+  if(src===curBg)return;curBg=src;
+  if(!src){shot.classList.remove('on');return;}
+  const pre=new Image();
+  pre.onload=()=>{shot.style.backgroundImage=`url('${src}')`;shot.classList.add('on')};
+  pre.src=src;
+}
+[...new Set(L.map(x=>x.bg).filter(Boolean))].forEach(s=>{const i=new Image();i.src=s});
+document.addEventListener('mousemove',e=>{
+  if(!shot.classList.contains('on'))return;
+  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  shot.style.transform=`scale(1.06) translate(${-x*14}px,${-y*10}px)`;
+});
+
+/* ============ UI ============ */
+function ui(){
+  const s=L[S.i];
+  setBg(s.bg||null,s.type);
+  document.getElementById('chap').textContent=s.ch||'';
+  document.getElementById('cnt').textContent='SCENE '+(S.i+1)+' / '+L.length+(s.beat!=='—'?' · '+s.beat:'');
+  document.getElementById('fill').style.width=(100*S.i/(L.length-1))+'%';
+  document.getElementById('prev').classList.toggle('ghost',S.i===0);
+  document.getElementById('next').classList.toggle('ghost',S.i===L.length-1);
+  const t=s.teacher;
+  document.getElementById('tnBody').innerHTML=
+    `<div class="blk"><b>Time</b><p>${t.sec}</p></div>
+     <div class="blk"><b>What to do</b><p>${t.do}</p></div>
+     <div class="blk"><b>Watch for</b><p>${t.watch}</p></div>
+     <div class="blk"><b>If they get stuck</b><p>${t.stuck}</p></div>
+     <div class="blk"><b>If they are strong</b><p>${t.strong}</p></div>`;
+}
+/* a seta NUNCA trava: o professor manda no ritmo, não o exercício */
+function go(i){
+  if(i<0||i>=L.length)return;
+  S.i=i;gEl.classList.remove('on');render();
+  document.getElementById('stage').scrollTop=0;
+}
+document.getElementById('next').onclick=()=>go(S.i+1);
+document.getElementById('prev').onclick=()=>go(S.i-1);
+document.getElementById('trBtn').onclick=function(){document.body.classList.toggle('tr');this.classList.toggle('on')};
+document.getElementById('tnBtn').onclick=function(){
+  document.getElementById('tn').classList.toggle('open');this.classList.toggle('on')};
+/* ============ A LOUSA ============ */
+const BD=(function(){
+  const KEY='judge-board';
+  const el=document.getElementById('board2'),ta=document.getElementById('bdTxt'),
+        btn=document.getElementById('bdBtn'),scrim=document.getElementById('bscrim'),
+        saved=document.getElementById('bdSaved');
+  let t=null;
+  ta.value=localStorage.getItem(KEY)||'';
+  const mark=()=>btn.classList.toggle('hasnote',!!ta.value.trim());
+  mark();
+  const store=()=>{
+    localStorage.setItem(KEY,ta.value);mark();
+    saved.classList.add('on');clearTimeout(t);
+    t=setTimeout(()=>saved.classList.remove('on'),1400);
+  };
+  ta.addEventListener('input',store);
+  const open=v=>{
+    el.classList.toggle('on',v);scrim.classList.toggle('on',v);
+    if(v)setTimeout(()=>ta.focus(),380);
+  };
+  btn.onclick=()=>open(!el.classList.contains('on'));
+  document.getElementById('bdX').onclick=()=>open(false);
+  scrim.onclick=()=>open(false);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&el.classList.contains('on'))open(false);
+  });
+  document.querySelectorAll('.board2 .tg').forEach(b=>b.onclick=()=>{
+    const tag=b.dataset.t==='SCENE'?`[SCENE ${S.i}] `:`[${b.dataset.t}] `;
+    const p=ta.selectionStart,v=ta.value;
+    const nl=(p>0&&v[p-1]!=='\n')?'\n':'';
+    ta.value=v.slice(0,p)+nl+tag+v.slice(p);
+    ta.focus();ta.selectionStart=ta.selectionEnd=p+nl.length+tag.length;
+    store();AU.click();
+  });
+  const full=()=>{
+    const j=S.journal.length
+      ? '\n\n--- WHAT THE STUDENT DID ---\n'+S.journal.map(x=>`· ${x.k}: ${x.v}`).join('\n')
+      : '';
+    return `THE JUDGE — A1 — ${new Date().toLocaleDateString()}\n`
+      +`Scene ${S.i} of ${L.length-1} · ${S.xp} XP\n\n`
+      +(ta.value.trim()||'(no notes)')+j+'\n';
+  };
+  document.getElementById('bdCopy').onclick=function(){
+    navigator.clipboard.writeText(full()).then(()=>{
+      this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1600);
+    }).catch(()=>{ta.select();document.execCommand('copy');});
+  };
+  document.getElementById('bdDl').onclick=()=>{
+    const b=new Blob([full()],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='judge-notes.txt';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  };
+  document.getElementById('bdClear').onclick=function(){
+    if(this.dataset.sure){ta.value='';store();delete this.dataset.sure;this.textContent='Clear';return;}
+    this.dataset.sure='1';this.textContent='Sure?';
+    setTimeout(()=>{delete this.dataset.sure;this.textContent='Clear';},2600);
+  };
+  return {open};
+})();
+
+/* tela cheia */
+const fsBtn=document.getElementById('fsBtn'),fsIco=document.getElementById('fsIco');
+const EXPAND='<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>';
+const SHRINK='<path d="M9 4v4a1 1 0 0 1-1 1H4M20 9h-4a1 1 0 0 1-1-1V4M15 20v-4a1 1 0 0 1 1-1h4M4 15h4a1 1 0 0 1 1 1v4"/>';
+fsBtn.onclick=()=>{
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(()=>{});
+};
+document.addEventListener('fullscreenchange',()=>{
+  const on=!!document.fullscreenElement;
+  fsIco.innerHTML=on?SHRINK:EXPAND;
+  fsBtn.classList.toggle('on',on);
+  fsBtn.title=on?'Exit fullscreen':'Fullscreen';
+});
+document.getElementById('tnClose').onclick=()=>{
+  document.getElementById('tn').classList.remove('open');
+  document.getElementById('tnBtn').classList.remove('on')};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(S.i+1);
+  if(e.key==='ArrowLeft')go(S.i-1);
+  if(e.key==='f'||e.key==='F'){if(!/input|textarea/i.test(e.target.tagName))fsBtn.click();}
+  if(e.key==='Escape'){gEl.classList.remove('on');
+    document.getElementById('tn').classList.remove('open');
+    document.getElementById('tnBtn').classList.remove('on');}
+});
+document.addEventListener('click',()=>AU.init(),{once:true});
+window.wolfScene=()=>'s'+S.i;
+render();
+</script>
+<script src="wolf-editor.js"></script>
+<script>
+WolfEditor.init({ lessonId:'a1-superlatives-judge', root:'#stage', sceneKey:()=>window.wolfScene() });
+</script>
+</body>
+</html>
